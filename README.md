@@ -1,113 +1,131 @@
 # CampusMind AI
 
+An AI-powered academic information and opportunity management system using Machine Learning, Natural Language Processing, Semantic Search, Recommendation Systems and Retrieval-Augmented Generation (RAG).
+
 ## Project Overview
 
-CampusMind AI is an intelligent academic information and opportunity management system designed to help students organize, understand and access academic announcements using Artificial Intelligence, Machine Learning and Natural Language Processing.
+CampusMind AI helps students organize, understand and access academic announcements, placement opportunities, internships, examinations, scholarships and institutional notices through intelligent information processing.
 
 ## Problem Statement
 
-Students receive numerous academic notices, placement announcements, internship opportunities and examination updates through different communication channels. Managing this information manually can lead to missed deadlines, duplicate information and confusion regarding eligibility criteria.
+Students receive numerous announcements through different communication channels. Managing this information manually can result in missed deadlines, duplicate information, conflicting notices and confusion regarding eligibility requirements.
 
-## Proposed Features
+CampusMind AI aims to address these challenges through automated classification, information extraction, semantic analysis and personalized recommendations.
+
+## Implemented Features
 
 - Automatic academic announcement classification
-- Semantic duplicate detection
-- Deadline extraction and change detection
-- Placement and internship eligibility analysis
-- Contradiction detection
-- Personalized opportunity recommendations
-- PDF document processing
-- Multilingual announcement processing
-- RAG-based AI question answering
-- Interactive student dashboard
-
-## Technologies
-
-- Python
-- Machine Learning
-- Natural Language Processing
-- Pandas and NumPy
-- Scikit-learn
-- Matplotlib and Seaborn
-- Sentence Transformers
-- Hugging Face Transformers
-- PyTorch
-- LLM and RAG
-- Django
-- MySQL
-- HTML, CSS, JavaScript and Bootstrap
-
-## Project Status
-
-Under Development — Phase 1: Environment Setup.
-
-# CampusMind AI
-
-## Project Overview
-
-CampusMind AI is an intelligent academic information and opportunity management system that uses Artificial Intelligence, Machine Learning, Natural Language Processing and Retrieval-Augmented Generation to organize and analyze academic announcements.
-
-## Implemented Modules
-
-- Academic announcement classification using machine learning
 - Data preprocessing and exploratory data analysis
 - TF-IDF feature extraction
-- Model evaluation and hyperparameter tuning
+- Machine learning model comparison and hyperparameter tuning
 - Semantic duplicate detection using Sentence Transformers
-- Deadline and eligibility information extraction
-- Rule-based contradiction and information change detection
-- Personalized content-based recommendation system
+- Deadline and eligibility information extraction using spaCy and Regex
+- Rule-based contradiction and deadline change detection
+- Hybrid personalized opportunity recommendation system
 - FAISS-based semantic document retrieval
-- RAG question answering using FLAN-T5-Small
+- RAG-based question answering using FLAN-T5-Small
 - PDF text extraction pipeline
 
 ## Technology Stack
 
-- Python
-- Pandas, NumPy, Matplotlib, Seaborn
-- Scikit-learn
-- spaCy
-- PyTorch
-- Hugging Face Transformers
-- Sentence Transformers
-- FAISS
-- PyMuPDF
-- Jupyter Notebook
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Natural Language Processing | spaCy, Regex, TF-IDF |
+| Deep Learning | PyTorch |
+| Semantic Search | Sentence Transformers, MiniLM, Cosine Similarity |
+| Generative AI | Hugging Face Transformers, FLAN-T5-Small, RAG |
+| Vector Search | FAISS |
+| Document Processing | PyMuPDF |
+| Development Tools | VS Code, Jupyter Notebook, Git, GitHub |
+
+## Machine Learning Algorithms
+
+- Multinomial Naive Bayes
+- Logistic Regression
+- Support Vector Machine
+- Random Forest
+- K-Nearest Neighbors
 
 ## Dataset
 
-The initial development dataset contains 32 synthetic academic announcements across eight categories.
+The initial development dataset consists of 32 synthetic academic announcements distributed across eight categories:
 
-Classification performance and other AI modules require further evaluation using a larger, real-world dataset.
+- Placement
+- Internship
+- Examination
+- Hackathon
+- Scholarship
+- Workshop
+- Academic
+- General Notice
 
-## Installation
+The sample dataset is available in `data/sample/announcements.csv`.
 
-Create and activate a Python virtual environment, then install the dependencies using:
+## Prototype Results
 
-`pip install -r requirements.txt`
+| Metric | Result |
+|---|---|
+| Total announcements | 32 |
+| Announcement categories | 8 |
+| ML algorithms compared | 5 |
+| Hyperparameter configurations tested | 18 |
+| Baseline classification accuracy | 50% |
+| Optimized classification accuracy | 25% |
+| Best cross-validation macro F1-score during tuning | 0.7292 |
+| Sentence embedding dimensions | 384 |
+| Announcement pairs analyzed | 496 |
+| Recommendation filtering test | 2 expected matches out of 5 examples |
+| RAG knowledge base chunks | 32 |
+| Vector retrieval engine | FAISS |
+| Generative model | FLAN-T5-Small |
 
-Copy `data/sample/announcements.csv` to `data/raw/announcements.csv`.
+These results represent initial prototype experiments using a small synthetic dataset. Further real-world data collection and comprehensive evaluation are required to establish reliable performance.
 
-Install the spaCy English model if necessary:
+## Project Structure
 
-`python -m spacy download en_core_web_sm`
+- `data/sample/` — Synthetic sample dataset
+- `notebooks/` — AI/ML development and experiments
+- `reports/` — Visualizations and model evaluation graphs
+- `src/` — Python source modules
+- `requirements.txt` — Project dependencies
+- `.gitignore` — Git exclusion rules
 
-Execute the notebooks in numerical order to reproduce the experiments and regenerate the model artifacts.
+## Installation and Execution
 
-An internet connection is required for the initial pretrained model downloads.
+1. Clone the GitHub repository.
+2. Create and activate a Python virtual environment.
+3. Install dependencies using `pip install -r requirements.txt`.
+4. Install the spaCy English model using `python -m spacy download en_core_web_sm` if necessary.
+5. Create `data/raw/` and copy the sample announcement dataset into it.
+6. Execute the Jupyter notebooks in numerical order.
+7. Regenerate the trained models, sentence embeddings and FAISS index locally.
+
+An internet connection is required for initial pretrained model downloads.
 
 ## Project Status
 
-AI/ML prototype modules implemented. Full-stack web application development using Django and MySQL is planned as the next phase.
+**Under active development — Initial AI/ML and Generative AI prototype implemented.**
+
+Full-stack application development using Django and MySQL is the next planned phase.
 
 ## Future Enhancements
 
-- Real-world dataset expansion and model improvement
-- Django and MySQL integration
-- Student authentication and personalized dashboards
-- OCR and multilingual support
-- Deployment and comprehensive testing
+- Real-world academic dataset collection
+- Improved classification performance
+- Django backend and MySQL database integration
+- Student registration and authentication
+- Interactive student dashboard
+- Automated notifications and deadline reminders
+- OCR-based scanned document processing
+- Multilingual announcement processing
+- Comprehensive testing and deployment
 
 ## Author
 
-Koppineni Sruthi
+**Koppineni Sruthi**
+
+B.Tech — Information Technology
