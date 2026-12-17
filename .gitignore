@@ -1,0 +1,88 @@
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+
+# VS Code settings
+.vscode/
+
+# Private datasets
+data/raw/
+data/processed/
+
+# Trained machine learning models
+*.pkl
+*.joblib
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+
+# Django files (for future use)
+db.sqlite3
+media/
+
+models/sentence_transformer/
+models/*.npz
+reports/potential_duplicates.csv
+reports/prediction_analysis.csv
+reports/announcement_relationships.csv
+reports/personalized_recommendations.csv
+reports/recommendation_scores.png
+models/*.faiss
+models/rag_documents.json
+models/flan_t5_small/
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+
+# Private datasets and documents
+data/raw/
+data/processed/
+
+# Trained and downloaded models
+models/
+*.pkl
+*.joblib
+*.npz
+*.faiss
+
+# Reports with individual data
+reports/*.csv
+reports/recommendation_scores.png
+
+# Django files
+db.sqlite3
+media/
+
+# Logs and temporary files
+*.log
+*.tmp

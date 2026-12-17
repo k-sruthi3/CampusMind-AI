@@ -1,0 +1,33 @@
+announcement_id,title,description,category,source,published_date,data_origin
+1,Campus Recruitment Drive,Final year students can register for the software engineer recruitment drive,Placement,Sample,2026-12-01,synthetic
+2,Python Internship,Applications are invited for a six month Python developer internship,Internship,Sample,2026-12-02,synthetic
+3,Semester Examination Schedule,The semester examinations will begin next week,Examination,Sample,2026-12-03,synthetic
+4,National Coding Challenge,Students are invited to participate in a national level hackathon,Hackathon,Sample,2026-12-04,synthetic
+5,Merit Scholarship,Eligible students can apply for financial assistance,Scholarship,Sample,2026-12-05,synthetic
+6,Artificial Intelligence Workshop,Register for a two day hands-on workshop on machine learning,Workshop,Sample,2026-12-06,synthetic
+7,Assignment Submission,Students must submit their database assignments before Friday,Academic,Sample,2026-12-07,synthetic
+8,College Holiday,The college will remain closed tomorrow,General Notice,Sample,2026-12-08,synthetic
+9,Graduate Hiring Drive,Final year engineering students are invited to attend an on-campus selection process,Placement,Sample,,synthetic
+10,Technical Assessment,Shortlisted candidates must complete the company recruitment assessment,Placement,Sample,,synthetic
+11,Campus Interview Schedule,Eligible students should report for technical and HR interviews,Placement,Sample,,synthetic
+12,Data Analytics Opportunity,Undergraduate students can apply for a three month paid training and work programme,Internship,Sample,,synthetic
+13,Summer Research Programme,Selected students will work under faculty researchers during summer vacation,Internship,Sample,,synthetic
+14,Software Development Intern,Applications are open for students interested in backend development,Internship,Sample,,synthetic
+15,Hall Ticket Download,Students appearing for end semester tests must download their admit cards,Examination,Sample,,synthetic
+16,Supplementary Registration,Students with pending subjects must complete examination registration,Examination,Sample,,synthetic
+17,Results Published,Students can check their semester grades through the academic portal,Examination,Sample,,synthetic
+18,Innovation Challenge,Teams must develop technology solutions for environmental problems,Hackathon,Sample,,synthetic
+19,Code Marathon,Participants will solve programming challenges within a limited duration,Hackathon,Sample,,synthetic
+20,Smart Campus Challenge,Student teams are invited to build prototypes addressing campus problems,Hackathon,Sample,,synthetic
+21,Educational Financial Support,Students from eligible income groups may apply for tuition assistance,Scholarship,Sample,,synthetic
+22,Merit Award Applications,Students with outstanding academic performance can apply for educational funding,Scholarship,Sample,,synthetic
+23,Fee Reimbursement Notice,Eligible applicants must submit income and academic certificates for financial support,Scholarship,Sample,,synthetic
+24,Cloud Computing Session,Industry experts will conduct a practical session on cloud technologies,Workshop,Sample,,synthetic
+25,Communication Skills Programme,Students are invited to attend a professional communication training session,Workshop,Sample,,synthetic
+26,Introduction to Robotics,A hands-on learning session will introduce students to robotic systems,Workshop,Sample,,synthetic
+27,Project Review Meeting,Final year teams must present their project progress to faculty members,Academic,Sample,,synthetic
+28,Revised Class Timetable,Second year students should follow the updated lecture schedule,Academic,Sample,,synthetic
+29,Laboratory Record Submission,Students must complete and submit their practical records before the deadline,Academic,Sample,,synthetic
+30,Transport Schedule Update,College bus departure timings have been revised,General Notice,Sample,,synthetic
+31,Library Maintenance,The central library will remain unavailable during maintenance work,General Notice,Sample,,synthetic
+32,Campus ID Card Collection,Students can collect their identity cards from the administrative office,General Notice,Sample,,synthetic
