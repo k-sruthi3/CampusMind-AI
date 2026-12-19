@@ -1,13 +1,19 @@
 """Separate live and development preview routes for the announcement board."""
 from django.urls import path
+from assistant_ai.chat import chat
 
 from . import student_board as views
+from .student_notifications import inbox
 from . import student_recommendations as recommendations
 
 
 app_name = "student_announcements"
 
 urlpatterns = [
+    path("notifications/", inbox, name="notifications"),
+    path("preview/notifications/", inbox, {"demo": True}, name="notifications_demo"),
+    path("chat/", chat, name="chat"),
+    path("preview/chat/", chat, {"demo": True}, name="chat_demo"),
     path("", views.notice_list, name="list"),
     path("saved/", views.notice_list, {"saved": True}, name="saved"),
     path("recommendations/", recommendations.for_you, name="recommendations"),

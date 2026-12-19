@@ -1,0 +1,88 @@
+{% extends "announcements/board/base.html" %}
+{% load static %}
+{% block title %}Ask CampusMind{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'assistant_ai/chat.css' %}">
+<section class="cm-chat" aria-labelledby="chat-heading">
+  {% if demo %}
+    <div class="preview">
+      <p><strong>Staff demo</strong><span>One fictional notice. Questions and answers are not saved.</span></p>
+      <a href="{% url 'student_announcements:chat' %}">Exit demo</a>
+    </div>
+  {% endif %}
+  <header class="cm-intro">
+    <h1 id="chat-heading">Ask CampusMind</h1>
+    <p>Include the full announcement title to ask about deadlines, eligibility or other details.</p>
+  </header>
+  <div class="cm-layout">
+    <div>
+      <form class="cm-compose" action="{{ request.path }}" method="post">
+        {% csrf_token %}
+        <label for="cm-question">Your question</label>
+        <textarea id="cm-question" name="question" maxlength="500" rows="3" required
+          aria-describedby="cm-limit{% if form.errors %} cm-error{% endif %}"
+          placeholder="{% if demo %}What is the duration of the Python Internship?{% else %}What is the application deadline for …?{% endif %}">{% if form.errors %}{{ form.question.value|default:""|truncatechars:500 }}{% endif %}</textarea>
+        {% if form.errors %}
+          <div id="cm-error" role="alert">{{ form.question.errors }}{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="cm-actions"><span id="cm-limit">Up to 500 characters</span>
+          <button class="primary" type="submit">Ask <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      {% if demo %}
+        <form class="cm-examples" method="post" action="{{ request.path }}">
+          {% csrf_token %}
+          <button name="question" value="What is the minimum CGPA for the Python internship?">Minimum CGPA</button>
+          <button name="question" value="Which branches are eligible for the Python internship?">Eligible branches</button>
+          <button name="question" value="What is the stipend and duration of the Python internship?">Stipend and duration</button>
+        </form>
+      {% endif %}
+      {% if reply %}
+        <article class="cm-exchange" role="status">
+          <h2>{{ form.question.value }}</h2>
+          <p>{{ reply }}</p>
+          {% if demo %}<small>Synthetic example · Python Internship</small>{% endif %}
+        </article>
+      {% endif %}
+      {% if not demo %}
+        <h2 class="cm-history">Your recent answers</h2>
+        {% for message, links in history %}
+          <article class="cm-exchange">
+            <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"j M Y, g:i a" }}</time>
+            <h3>{{ message.question }}</h3>
+            <p>{{ message.answer }}</p>
+            <div class="cm-sources">
+              {% for item in links %}
+                <a href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }} <span aria-hidden="true">↗</span></a>
+              {% endfor %}
+            </div>
+          </article>
+        {% empty %}
+          <p class="cm-muted">Answers with a published source will appear here.</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <aside class="cm-aside">
+      {% if demo %}
+        <small>Synthetic notice</small>
+        <h2>Python Internship</h2>
+        <p>CampusMind Demo Lab invites Python interns to Hyderabad for six months.</p>
+        <dl>
+          <dt>Minimum CGPA</dt><dd>7.50</dd>
+          <dt>Eligible branches</dt><dd>CSE, IT</dd>
+          <dt>Stipend</dt><dd>Rs. 15000 per month</dd>
+        </dl>
+      {% else %}
+        <h2>Latest announcements</h2>
+        {% for item in recent %}
+          <a class="cm-source" href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }} <span aria-hidden="true">↗</span></a>
+        {% empty %}
+          <p>The board has no published notices yet.</p>
+        {% endfor %}
+        <a class="cm-browse" href="{{ board_url }}">View the board →</a>
+        {% if can_demo %}<a class="cm-demo" href="{% url 'student_announcements:chat_demo' %}">Try the staff demo →</a>{% endif %}
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

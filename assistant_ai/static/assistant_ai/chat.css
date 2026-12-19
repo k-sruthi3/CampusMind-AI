@@ -1,0 +1,47 @@
+/* Use the student board's typography, palette and navigation. */
+.cm-chat { max-width:1024px; margin:auto; overflow-wrap:anywhere; }
+.cm-intro { margin:7px 0 26px; }
+.cm-intro p,.cm-muted,.cm-aside p,.cm-exchange time,.cm-actions span { color:var(--muted); }
+.cm-intro p,.cm-aside p { margin-top:9px; }
+.cm-layout { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr); align-items:start; gap:28px; }
+.cm-compose,.cm-aside,.cm-exchange {
+  padding:22px; border:1px solid var(--line); border-radius:16px;
+  background:var(--paper); box-shadow:0 3px 5px rgba(22,46,66,.03);
+}
+.cm-compose label { display:block; font-size:1rem; font-weight:650; margin-bottom:10px; }
+.cm-compose textarea {
+  display:block; width:100%; font:inherit; color:inherit; padding:13px 15px;
+  border:1px solid #bfced5; border-radius:10px; resize:vertical; min-height:100px;
+}
+.cm-compose textarea:focus-visible { outline:3px solid #3196ad; outline-offset:2px; }
+.cm-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; font-size:.85rem; }
+.cm-actions button { width:auto; padding:0 23px; }
+.cm-actions button span { color:white; padding-left:5px; }
+.cm-compose .errorlist { color:#922b21; margin:8px 0; list-style:none; padding:0; }
+.cm-aside { font-size:.93rem; }
+.cm-aside h2 { margin-bottom:12px; }
+.cm-aside a { display:block; font-weight:600; }
+.cm-source { padding:12px 0; border-bottom:1px solid var(--line); }
+.cm-source span { float:right; }
+.cm-browse { margin-top:18px; }
+.cm-demo { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.cm-aside small,.cm-exchange small { font-size:.82rem; color:#765019; display:block; margin-bottom:6px; }
+.cm-aside dl { margin-top:15px; }
+.cm-aside dt { font-size:.85rem; color:var(--muted); margin-top:10px; }
+.cm-aside dd { font-weight:620; }
+.cm-history { margin:30px 0 12px; }
+.cm-exchange { margin-top:16px; }
+.cm-exchange time { font-size:.82rem; display:block; margin-bottom:9px; }
+.cm-exchange h3,.cm-exchange h2 { font-size:1rem; font-weight:620; line-height:1.5; }
+.cm-exchange p { white-space:pre-line; margin-top:13px; padding:14px 17px; background:var(--soft); border-radius:4px 12px 12px; }
+.cm-sources,.cm-examples { display:flex; flex-wrap:wrap; gap:8px 15px; font-size:.9rem; font-weight:600; }
+.cm-sources,.cm-exchange small { margin-top:14px; }
+.cm-examples { margin-top:15px; gap:8px; }
+.cm-examples button { border:1px solid #bfd8d2; border-radius:24px; padding:8px 14px; background:white; color:var(--deep); }
+.cm-examples button:hover { background:var(--soft); }
+@media(max-width:760px) {
+  .cm-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .cm-compose,.cm-aside,.cm-exchange { padding:16px; }
+  .cm-compose textarea { font-size:1rem; }
+  .cm-actions button { padding:0 16px; }
+}

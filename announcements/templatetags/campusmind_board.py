@@ -3,6 +3,7 @@ from django import template
 from django.utils import timezone
 
 from ..student_board import may_preview, visible_notices
+from ..student_notifications import alerts
 
 
 register = template.Library()
@@ -13,8 +14,10 @@ def campusmind_board(context):
     request = context.get("request") or getattr(context, "request", None)
     if not request or not request.user.is_authenticated or not request.user.is_active:
         return {}
-    items = visible_notices(request.user, timezone.localdate())
+    today = timezone.localdate()
+    items = visible_notices(request.user, today)
     return {
         "show_board": True, "can_preview": may_preview(request.user),
+        "unread_notifications": sum(not c["read"] for c in alerts(request, today)),
         "latest_notices": items.order_by("-published_date", "-created_at", "-pk")[:3],
     }

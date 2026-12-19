@@ -1,0 +1,65 @@
+{% extends "announcements/board/base.html" %}
+{% load static %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'announcements/board/notifications.css' %}">
+<section class="cm-inbox" aria-labelledby="inbox-title">
+  {% if demo %}
+    <div class="preview">
+      <p><strong>Staff demo</strong><span>Three fictional notices. Read status stays in this session.</span></p>
+      <form method="post" action="{{ request.path }}">
+        {% csrf_token %}
+        <button type="submit" name="reset" value="1">Reset demo</button>
+        <a href="{% url 'student_announcements:notifications' %}">Exit demo</a>
+      </form>
+    </div>
+  {% endif %}
+  <header>
+    <div class="cm-topline">
+      <h1 id="inbox-title">Notifications</h1>
+      <span class="cm-total" role="status">{{ unread }} unread</span>
+    </div>
+    <p>Saved deadlines over the next seven days and new announcements in your preferred categories.</p>
+    {% if can_demo and not demo %}
+      <a class="cm-demo-link" href="{% url 'student_announcements:notifications_demo' %}">Try the staff demo →</a>
+    {% endif %}
+  </header>
+  {% if cards %}
+    <ul class="feed">
+      {% for card in cards %}
+        <li class="cm-alert{% if card.read %} cm-read{% endif %}">
+          <div class="cm-copy">
+            <div class="cm-kicker">
+              <span class="cm-badge{% if card.kind == 'update' %} cm-new{% elif card.due_today %} cm-today{% endif %}">{{ card.label }}</span>
+              <time datetime="{{ card.day|date:'Y-m-d' }}">{{ card.day|date:"j M Y" }}</time>
+            </div>
+            <h2>{% if demo %}{{ card.item.title }}{% else %}<a href="{% url 'student_announcements:detail' card.item.pk %}">{{ card.item.title }}</a>{% endif %}</h2>
+            <p>{% if card.kind == "deadline" %}Saved announcement{% else %}Preferred category{% endif %} · {{ card.item.category|default:"General" }}</p>
+          </div>
+          {% if card.read %}
+            <span class="cm-seen">✓ Read</span>
+          {% else %}
+            <form method="post" action="{{ request.path }}">
+              {% csrf_token %}
+              <button type="submit" class="outline" name="read" value="{{ card.key }}">Mark as read<span class="sr-only"> for {{ card.item.title }}</span></button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      <span class="empty-icon" aria-hidden="true"></span>
+      <h2>No notifications yet</h2>
+      <p>Save an announcement with a deadline or choose your preferred categories in your profile.</p>
+      <a href="{{ board_url }}">Browse announcements →</a>
+    </div>
+  {% endif %}
+  {% if not demo %}
+    <footer>
+      <a href="{{ saved_url }}">Saved announcements →</a>
+      <a href="{% url 'accounts:profile' %}">Edit preferences →</a>
+    </footer>
+  {% endif %}
+</section>
+{% endblock %}
