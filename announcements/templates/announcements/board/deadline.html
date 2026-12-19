@@ -1,0 +1,4 @@
+<span class="deadline{% if item.application_deadline < today %} closed{% elif item.application_deadline == today %} due{% endif %}">
+  {% if item.application_deadline < today %}Deadline passed{% elif item.application_deadline == today %}Due today{% else %}Deadline{% endif %}
+  <time datetime="{{ item.application_deadline|date:'Y-m-d' }}">{{ item.application_deadline|date:"j M Y" }}</time>
+</span>

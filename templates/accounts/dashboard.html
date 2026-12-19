@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | CampusMind AI
+{% endblock %}
+
+{% block content %}
+
+<h2>
+    Welcome, {{ user.first_name|default:user.username }}!
+</h2>
+
+<p>
+    Your personalized academic information dashboard.
+</p>
+
+{% if profile and profile.branch and profile.cgpa != None and profile.graduation_batch %}
+
+    <h3>Academic Profile</h3>
+
+    <p>
+        <strong>College:</strong>
+        {{ profile.college|default:"Not specified" }}
+    </p>
+
+    <p>
+        <strong>Branch:</strong>
+        {{ profile.branch }}
+    </p>
+
+    <p>
+        <strong>CGPA:</strong>
+        {{ profile.cgpa }}
+    </p>
+
+    <p>
+        <strong>Graduation Batch:</strong>
+        {{ profile.graduation_batch }}
+    </p>
+
+    <p>
+        <strong>Skills:</strong>
+        {{ profile.skills|join:", " }}
+    </p>
+
+    <p>
+        <strong>Interests:</strong>
+        {{ profile.interests|join:", " }}
+    </p>
+
+    <p>
+        <strong>Preferred Categories:</strong>
+        {{ profile.preferred_categories|join:", " }}
+    </p>
+
+{% else %}
+
+    <p>
+        Please complete your academic profile.
+    </p>
+
+{% endif %}
+
+<a href="{% url 'accounts:profile' %}">
+    Edit Profile
+</a>
+{% load campusmind_board %}
+{% campusmind_board %}
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'announcements/board/base.html' %}
+{% block title %}Recommendations{% endblock %}
+{% block content %}
+<div class="rec-header">
+  <h1>{% if preview %}Sample recommendations{% else %}Recommended for you{% endif %}</h1>
+  <p>Explore placements, internships, hackathons, scholarships and workshops.</p>
+</div>
+<div class="rec-layout">
+  <aside class="rec-aside" aria-label="Recommendation profile">
+    <section class="rec-profile">
+      {% if preview %}
+        <h2>Sample profile</h2>
+        <p>Switch CGPA to see which notices fit. Your account stays unchanged.</p>
+        <nav class="rec-switch" aria-label="Sample CGPA">
+          <a href="{{ recommendations_url }}"{% if not higher_sample %} aria-current="true"{% endif %}>8.00</a>
+          <a href="{{ recommendations_url }}?sample=9"{% if higher_sample %} aria-current="true"{% endif %}>9.00</a>
+        </nav>
+      {% else %}
+        <h2>Your profile</h2>
+      {% endif %}
+      {% if profile %}
+        <dl>
+          <dt>Branch and batch</dt>
+          <dd>{{ profile.branch|default:"Branch missing" }} · {{ profile.graduation_batch|default:"Batch missing" }}</dd>
+          <dt>CGPA</dt>
+          <dd>{{ profile.cgpa|floatformat:2|default:"Missing" }}</dd>
+          {% if profile.skills %}<dt>Skills</dt><dd>{{ profile.skills|join:", "|truncatechars:105 }}</dd>{% endif %}
+          {% if profile.interests %}<dt>Interests</dt><dd>{{ profile.interests|join:", "|truncatechars:105 }}</dd>{% endif %}
+          {% if profile.preferred_categories %}<dt>Preferred categories</dt><dd>{{ profile.preferred_categories|join:", " }}</dd>{% endif %}
+        </dl>
+      {% else %}
+        <p>Tell us about your studies and interests to get suggestions.</p>
+      {% endif %}
+      {% if not preview %}<a class="rec-profile-edit" href="{% url 'accounts:profile' %}">Edit profile →</a>{% endif %}
+    </section>
+    <details class="rec-how" open>
+      <summary>How the score works</summary>
+      <p>Your recommender compares the notice with your profile and gives extra weight to preferred categories. The score out of 100 ranks relevance.</p>
+      <p>Check the official notice before applying. A high score does not guarantee eligibility or selection.</p>
+    </details>
+    {% if can_preview and not preview %}
+      <a class="rec-demo-link" href="{% url 'student_announcements:preview_recommendations' %}">Preview sample recommendations →</a>
+    {% endif %}
+  </aside>
+  <section class="rec-results" aria-label="Recommended opportunities">
+    {% if cards %}
+      <div class="rec-result-heading">
+        <h2>{{ cards|length }} suggestion{{ cards|length|pluralize }}</h2>
+        <a href="{{ board_url }}">All announcements →</a>
+      </div>
+      <ol class="rec-list">
+        {% for card in cards %}{% with item=card.item %}
+          <li class="rec-card">
+            <article>
+              <div class="notice-top">
+                <div class="metadata">
+                  <span class="category c-{{ item.category|slugify }}">{{ item.category }}</span>
+                  {% if preview %}<span class="sample">#{{ item.pk }} · {{ item.get_status_display }}</span>{% endif %}
+                  {% if item.application_deadline %}{% include 'announcements/board/deadline.html' %}{% else %}<span>Deadline unknown</span>{% endif %}
+                </div>
+                {% include 'announcements/board/bookmark_button.html' %}
+              </div>
+              <h3><a href="{{ card.detail_url }}">{{ item.title }}</a></h3>
+              <p class="rec-source">{{ item.source|default:"Campus notice" }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+              <div class="rec-score">
+                <span>Match score</span>
+                <meter min="0" max="100" value="{{ card.score|stringformat:'.2f' }}" aria-label="Match score out of 100"></meter>
+                <strong>{{ card.score|floatformat:1 }}<small> / 100</small></strong>
+              </div>
+              {% if card.reasons %}<p class="rec-reasons">{{ card.reasons|join:" · " }}</p>{% endif %}
+              <div class="rec-bottom">
+                {% if card.flagged %}
+                  <p class="rec-verify">Review related samples for duplicates or conflicting details.</p>
+                {% elif card.verify %}
+                  <p class="rec-verify">Verify {{ card.verify|join:", " }}</p>
+                {% else %}
+                  <p class="rec-meets">Meets extracted criteria</p>
+                {% endif %}
+                <a href="{{ card.detail_url }}">View notice <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </li>
+        {% endwith %}{% endfor %}
+      </ol>
+    {% else %}
+      <div class="empty rec-empty">
+        <span class="empty-icon" aria-hidden="true"></span>
+        {% if outcome == "profile" %}
+          <h2>Complete your profile</h2>
+          <p>Add skills, interests or preferred categories so we can suggest relevant opportunities.</p>
+          <a href="{% url 'accounts:profile' %}">Update profile →</a>
+        {% elif outcome == "empty" %}
+          <h2>No current opportunities</h2>
+          <p>{% if preview %}There are no open synthetic opportunities in Draft or Pending Review.{% else %}New opportunities will appear here once published. You can still browse other campus notices.{% endif %}</p>
+          <a href="{{ board_url }}">Browse announcements →</a>
+        {% elif outcome == "unavailable" %}
+          <h2>Recommendations are temporarily unavailable</h2>
+          <p>Try again shortly. You can still browse and save announcements.</p>
+          <a href="{{ recommendations_url }}{{ bookmark_query }}">Try again →</a>
+        {% else %}
+          <h2>No matches right now</h2>
+          {% if preview %}
+            <p>Try the other sample CGPA or inspect the original test notices.</p>
+            <a href="{{ board_url }}">Browse announcements →</a>
+          {% else %}
+            <p>Check your branch, CGPA and graduation year in your profile.</p>
+            <a href="{% url 'accounts:profile' %}">Edit profile →</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

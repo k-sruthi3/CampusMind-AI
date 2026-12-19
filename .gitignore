@@ -31,7 +31,7 @@ models/
 *.npz
 *.faiss
 
-# Private reports and personalized recommendations
+# Private reports
 reports/*.csv
 reports/recommendation_scores.png
 
@@ -52,3 +52,6 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Backup ZIP files
+CampusMind-*.zip

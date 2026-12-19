@@ -1,0 +1,78 @@
+/* Let five navigation links fit at small widths. */
+.mast-inner { gap:clamp(14px,3.6vw,50px); }
+.menu { gap:clamp(14px,2.1vw,28px); }
+.menu a { white-space:nowrap; }
+.rec-header { margin-bottom:26px; }
+.rec-header p,.rec-profile p,.rec-how p,.rec-source { color:var(--muted); margin-top:7px; }
+.rec-layout { display:grid; grid-template-columns:265px minmax(0,1fr); gap:clamp(18px,3vw,36px); }
+.rec-aside,.rec-results { min-width:0; overflow-wrap:anywhere; }
+.rec-aside { font-size:.91rem; }
+.rec-profile,.rec-card { background:var(--paper); border:1px solid var(--line); border-radius:15px; box-shadow:0 2px 3px rgba(20,46,66,.03); }
+.rec-profile { padding:21px; }
+.rec-profile dt { font-size:.79rem; color:var(--muted); margin-top:15px; }
+.rec-profile dd { font-weight:590; margin-top:2px; }
+.rec-demo-link,.rec-profile-edit { display:inline-block; font-weight:630; margin-top:18px; }
+.rec-profile-edit { border-top:1px solid var(--line); padding-top:14px; width:100%; }
+.rec-switch { display:flex; gap:5px; padding:4px; background:#edf3f5; border-radius:10px; margin:16px 0; }
+.rec-switch a { flex:1; text-align:center; font-weight:680; border-radius:7px; padding:9px 6px; }
+.rec-switch a[aria-current] { color:white; background:var(--primary); }
+.rec-how { margin:18px 3px 0; line-height:1.6; }
+.rec-how summary { font-weight:650; cursor:pointer; }
+.rec-how p { font-size:.875rem; }
+.rec-result-heading,.rec-bottom,.rec-score { display:flex; align-items:center; gap:10px 16px; }
+.rec-result-heading,.rec-bottom { justify-content:space-between; flex-wrap:wrap; }
+.rec-result-heading { margin:3px 0 15px; }
+.rec-layout a { font-weight:620; }
+.rec-result-heading a,.rec-bottom { font-size:.89rem; }
+.rec-list { list-style:none; margin:0; padding:0; display:grid; gap:15px; }
+.rec-card { padding:19px 25px; min-width:0; }
+.rec-card h3 { margin:10px 0 2px; }
+.rec-card h3 a { color:var(--text); font-weight:690; }
+.rec-card h3 a:hover { color:var(--primary); }
+.rec-source { margin:5px 0 0; font-size:.89rem; }
+.rec-score { margin:18px 0 12px; font-size:.86rem; color:var(--muted); font-weight:580; }
+.rec-score strong { color:var(--primary); font-weight:720; font-size:1.05rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.rec-score small { color:var(--muted); font-weight:520; font-size:.8rem; }
+.rec-score meter { min-width:35px; flex:1; height:7px; border:0; border-radius:6px; background:#e3eeec; appearance:none; }
+.rec-score meter::-webkit-meter-bar { background:#e3eeec; border:0; border-radius:6px; height:7px; }
+.rec-score meter::-webkit-meter-optimum-value { background:var(--primary); border-radius:6px; }
+.rec-score meter::-moz-meter-bar { background:var(--primary); border-radius:6px; }
+.rec-reasons { color:var(--text); font-size:.9rem; line-height:1.7; }
+.rec-bottom { margin-top:15px; border-top:1px solid #e4ebee; padding-top:14px; }
+.rec-bottom p { flex:1 1 230px; font-size:.85rem; font-weight:580; }
+.rec-verify { color:#87510a; }
+.rec-meets { color:var(--primary); }
+.rec-empty { padding:68px 22px; }
+.rec-empty p { max-width:440px; margin:10px auto; }
+@media (max-width:1120px) {
+  .username { display:none; }
+}
+@media (max-width:900px) {
+  .mast-inner { gap:12px; }
+  .menu { gap:14px; }
+  .rec-layout { grid-template-columns:215px minmax(0,1fr); gap:18px; }
+  .rec-profile,.rec-card { padding:17px; }
+}
+@media (max-width:800px) {
+  .menu { gap:5%; }
+  .rec-layout { display:flex; flex-direction:column; }
+  .rec-profile dl { display:grid; grid-template-columns:minmax(70px,32%) 1fr; gap:8px 12px; margin-top:12px; align-items:baseline; }
+  .rec-profile dt,.rec-profile dd { margin:0; }
+  .rec-aside { display:contents; }
+  .rec-how { order:2; }
+  .rec-demo-link { order:-1; margin-top:0; }
+  .rec-header { margin-bottom:18px; }
+}
+@media (max-width:520px) {
+  .menu { gap:5px; justify-content:space-between; }
+  .menu a { font-size:clamp(.75rem,3.36vw,.85rem); }
+  .rec-card,.rec-profile { padding:15px; }
+  .rec-card h3 { font-size:1.09rem; }
+  .rec-score { gap:8px; font-size:.81rem; }
+  .rec-card .deadline { font-size:.77rem; }
+  .rec-bottom p { flex-basis:185px; }
+}
+@media (max-width:355px) {
+  .menu { height:auto; flex-wrap:wrap; }
+  .menu a { height:37px; font-size:.73rem; }
+}

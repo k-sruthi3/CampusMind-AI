@@ -1,0 +1,59 @@
+/* Keep the form above the full-row announcement link. */
+.notice-top, .bookmark-feedback {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.notice-top .metadata { min-width:0; }
+.bookmark-form { position:relative; z-index:1; flex:none; margin:0; }
+.bookmark-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  padding:6px 12px;
+  border:1px solid #b8d8d1;
+  border-radius:8px;
+  font-size:.855rem;
+  font-weight:630;
+  background:var(--paper);
+  color:var(--primary);
+}
+.bookmark-button:hover { background:var(--soft); border-color:var(--primary); }
+.bookmark-button.is-saved { background:var(--soft); color:var(--deep); border-color:var(--soft); }
+.bookmark-button.is-saved svg { fill:currentColor; }
+.bookmark-button.is-saved:hover { border-color:var(--primary); }
+.bookmark-feedback {
+  background:var(--soft);
+  color:var(--deep);
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.92rem;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.bookmark-feedback a { text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:1020px) {
+  .mast-inner { gap:3%; }
+  .menu { gap:16px; }
+  .username { display:none; }
+}
+@media(max-width:800px) {
+  .mast-inner { gap:12px; }
+  .menu { gap:6%; }
+  .bookmark-button { min-height:42px; }
+}
+@media(max-width:520px) {
+  .menu { gap:2%; }
+  .notice-top { align-items:flex-start; gap:6px; }
+  .notice-top .metadata { gap:5px 9px; }
+  .notice-top .metadata > * { margin-left:0; }
+  .bookmark-button { font-size:.81rem; padding:6px 9px; gap:4px; }
+}
+@media(max-width:360px) {
+  .menu a { font-size:.75rem; }
+  .menu { gap:4px; }
+}

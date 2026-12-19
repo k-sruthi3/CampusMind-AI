@@ -1,0 +1,76 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{{ return_url }}">Announcements</a> &rsaquo; Review publication
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main" style="max-width: 58rem">
+  <h2>{{ notice.title }}</h2>
+  <p><strong>{{ notice.get_status_display|default:notice.status }}</strong> &middot;
+      Origin: {{ notice.data_origin }} &middot; Source: {{ notice.source|default:"Missing" }}</p>
+  <p style="white-space: pre-wrap; overflow-wrap: anywhere">{{ notice.description }}</p>
+  <div class="module">
+    <table style="width: 100%">
+      <caption>Review details</caption>
+      <tbody>
+        <tr><th scope="row">Final category</th><td>{{ notice.category|default:"Missing" }}</td></tr>
+        <tr><th scope="row">AI prediction</th><td>{{ notice.predicted_category|default:"Unavailable" }}</td></tr>
+        <tr><th scope="row">Publication date</th><td>{{ notice.published_date|date:"Y-m-d"|default:"Today if published" }}</td></tr>
+        <tr><th scope="row">Application deadline</th><td>{{ notice.application_deadline|date:"Y-m-d"|default:"Not supplied" }}</td></tr>
+        <tr><th scope="row">Company and role</th><td>{{ notice.company|default:"—" }} / {{ notice.job_role|default:"—" }}</td></tr>
+        <tr><th scope="row">Branch, graduation year and minimum CGPA</th>
+          <td>{{ notice.eligible_branches|join:", "|default:"—" }} / {{ notice.graduation_batch|default_if_none:"—" }} / {{ notice.minimum_cgpa|default_if_none:"—" }}</td></tr>
+        <tr><th scope="row">Location, duration and stipend</th>
+          <td>{{ notice.location|default:"—" }} / {{ notice.duration|default:"—" }} / {{ notice.stipend|default:"—" }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {% if flags %}
+    <h2>Recorded relationships</h2>
+    <ul>
+      {% for row in flags %}
+        <li>
+          <a href="{{ row.link }}">#{{ row.first_announcement_id }} and #{{ row.second_announcement_id }} — {{ row.relationship_type }}</a>
+          &middot; {{ row.review_status }}{% if row.blocks %} <strong>(blocks publication)</strong>{% endif %}
+          {% for change in row.changes %}
+            <div>{{ change.field }}: {{ change.first_value }} &rarr; {{ change.second_value }}</div>
+          {% endfor %}
+        </li>
+      {% endfor %}
+    </ul>
+    <p>Confirm a genuine issue or dismiss a false alarm on the relationship page. For a confirmed issue, verify the source and archive the superseded notice before publishing the other one.</p>
+  {% else %}
+    <p>No relationship flags are stored. This does not verify whether a scan ran.</p>
+  {% endif %}
+
+  {% if blockers %}
+    <h2>Publication blocked</h2>
+    <ul>{% for reason in blockers %}<li>{{ reason }}</li>{% endfor %}</ul>
+  {% else %}
+    <h2>Ready for your decision</h2>
+    <p>Publishing makes this notice available to services that read published records.</p>
+  {% endif %}
+  <form method="post" action="{{ return_url }}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="review_publication">
+    <input type="hidden" name="_selected_action" value="{{ notice.pk }}">
+    <input type="hidden" name="review_key" value="{{ review_key }}">
+    <p><label for="decision">Action</label>
+      <select name="decision" id="decision" required>
+        <option value="">Choose an action</option>
+        {% for key, name in transitions.items %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+      </select>
+    </p>
+    <p><label><input name="confirm" type="checkbox" value="yes" required>
+      I checked the notice, its source and the action I selected.</label></p>
+    <div class="submit-row">
+      <input type="submit" class="default" value="Apply decision">
+      <a href="{{ return_url }}">Cancel and return to announcements</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

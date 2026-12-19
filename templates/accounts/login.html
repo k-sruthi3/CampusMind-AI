@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | CampusMind AI
+{% endblock %}
+
+{% block content %}
+
+<h2>Student Login</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if next %}
+        <input type="hidden"
+               name="next"
+               value="{{ next }}">
+    {% endif %}
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+<p>
+    Don't have an account?
+
+    <a href="{% url 'accounts:register' %}">
+        Register here
+    </a>
+</p>
+
+{% endblock %}

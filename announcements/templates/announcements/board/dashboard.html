@@ -1,0 +1,37 @@
+{% if show_board %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'announcements/board/widget.css' %}">
+<section class="cm-board-widget" aria-labelledby="cm-board-heading">
+  <div class="cm-widget-title">
+    <h2 id="cm-board-heading">Latest announcements</h2>
+    <a href="{% url 'student_announcements:list' %}">View all announcements →</a>
+  </div>
+  {% if latest_notices %}
+  <ul>
+    {% for item in latest_notices %}
+      <li>
+        <a href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }}</a>
+        <time datetime="{{ item.published_date|date:'Y-m-d' }}">{{ item.published_date|date:'j M Y' }}</time>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p>No published announcements yet.</p>
+  {% endif %}
+  <p><a href="{% url 'student_announcements:saved' %}">Saved announcements →</a></p>
+  {% if can_preview %}<a class="cm-preview-link" href="{% url 'student_announcements:preview' %}">Staff preview of synthetic notices</a>{% endif %}
+</section>
+<section class="cm-board-widget" aria-labelledby="cm-rec-heading">
+  <div class="cm-widget-title">
+    <h2 id="cm-rec-heading">Recommended for you</h2>
+    <a href="{% url 'student_announcements:recommendations' %}">View recommendations →</a>
+  </div>
+  <div data-cm-recommendations="{% url 'student_announcements:recommendation_summary' %}" aria-live="polite">
+    <p>Open your recommendations to explore opportunities that fit your profile.</p>
+  </div>
+  {% if can_preview %}
+    <a class="cm-preview-link" href="{% url 'student_announcements:preview_recommendations' %}">Preview recommendations with a sample profile →</a>
+  {% endif %}
+</section>
+<script defer src="{% static 'announcements/board/recommendation_summary.js' %}"></script>
+{% endif %}

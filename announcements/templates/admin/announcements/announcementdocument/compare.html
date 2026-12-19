@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{% url 'admin:announcements_announcementdocument_changelist' %}">Announcement documents</a> &rsaquo;
+  <a href="{{ document_url }}">{{ document.original_filename }}</a> &rsaquo; Compare fields
+</div>
+{% endblock %}
+{% block content %}
+<div style="max-width:1020px">
+  <h2>{{ notice }}</h2>
+  <p><strong>{{ document.original_filename }}</strong> · {{ document.extracted_text|length }} characters</p>
+  <p>The extractor used the announcement title and PDF text. Verify the suggestions against the original PDF.
+     This screen leaves the announcement and its publication status unchanged.</p>
+  <div style="overflow-x:auto;margin:20px 0">
+    <table style="min-width:590px;width:100%">
+      <thead>
+        <tr><th scope="col">Field</th><th scope="col">Announcement</th><th scope="col">Suggested value</th><th scope="col">Review</th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td>{{ row.original|default:"—" }}</td><td>{{ row.candidate|default:"—" }}</td>
+            <td>{% if row.state == "Check difference" %}<strong>{{ row.state }}</strong>{% else %}{{ row.state }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary style="cursor:pointer"><strong>Read extracted text</strong></summary>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto">{{ document.extracted_text }}</pre>
+  </details>
+  <p style="margin-top:24px"><a href="{{ document_url }}">← Back to document</a></p>
+</div>
+{% endblock %}

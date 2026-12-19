@@ -1,0 +1,25 @@
+.cm-board-widget {
+  margin: 1.6rem 0;
+  padding: 1.3rem 1.45rem;
+  border: 1px solid #dbe4e9;
+  border-radius: 14px;
+  background: #fff;
+  color: #183046;
+  text-align: left;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+.cm-board-widget .cm-widget-title, .cm-board-widget li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.cm-board-widget .cm-widget-title h2 { margin: 0; color: #183046; font-size: 1.15rem; }
+.cm-board-widget a { background: transparent; font-weight: 600; color: #07695f; text-decoration: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
+.cm-board-widget a:hover { text-decoration: underline; }
+.cm-board-widget p, .cm-board-widget time { color: #546779; }
+.cm-board-widget p, .cm-board-widget ul { margin: .85rem 0 0; padding: 0; }
+.cm-board-widget li { list-style: none; padding: .8rem 0; border-top: 1px solid #e3eaf0; }
+.cm-board-widget time, .cm-board-widget .cm-preview-link { font-size: .86rem; }
+.cm-board-widget .cm-preview-link { display: inline-block; margin-top: .7rem; }

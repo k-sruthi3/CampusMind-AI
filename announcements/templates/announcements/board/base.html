@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>{% if preview %}Staff preview · {% endif %}{% block title %}Announcements{% endblock %} · CampusMind AI</title>
+  <link rel="stylesheet" href="{% static 'announcements/board/board.css' %}">
+  <link rel="stylesheet" href="{% static 'announcements/board/bookmarks.css' %}">
+  <link rel="stylesheet" href="{% static 'announcements/board/recommendations.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="logo" href="{% url 'accounts:dashboard' %}"><span class="mark" aria-hidden="true"></span>CampusMind<span class="logo-ai">AI</span></a>
+      <nav aria-label="Main navigation" class="menu">
+        <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+        <a{% if not saved and not recommended %} aria-current="page"{% endif %} href="{{ board_url }}">Announcements</a>
+        <a{% if recommended %} aria-current="page"{% endif %} href="{{ recommendations_url }}{% if recommended %}{{ bookmark_query }}{% endif %}">For you</a>
+        <a{% if saved %} aria-current="page"{% endif %} href="{{ saved_url }}">Saved</a>
+        <a href="{% url 'accounts:profile' %}">Profile</a>
+      </nav>
+      <div class="account">
+        <span class="avatar" aria-hidden="true">{{ request.user.username|first|upper }}</span>
+        <span class="username">{{ request.user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="logout">Log out</button></form>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap main">
+    {% if preview %}
+      <div class="preview">
+        <p><strong>Staff preview</strong><span>Synthetic notices are hidden from students. Preview saves clear on logout.</span></p>
+        <a href="{% url 'student_announcements:list' %}">Exit preview</a>
+      </div>
+    {% endif %}
+    {% for message in messages %}
+      <div class="bookmark-feedback" role="status">
+        <span>{{ message }}</span>
+        {% if not saved %}<a href="{{ saved_url }}">View saved →</a>{% endif %}
+      </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

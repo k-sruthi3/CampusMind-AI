@@ -1,0 +1,44 @@
+{% extends 'announcements/board/base.html' %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ back_url }}">← Back to {% if recommended %}recommendations{% elif saved %}saved announcements{% else %}announcements{% endif %}</a>
+<article class="detail">
+  <header class="detail-heading">
+    <div class="notice-top">
+      <div class="metadata">
+        <span class="category c-{{ item.category|slugify }}">{{ item.category|default:"Uncategorized" }}</span>
+        {% if preview %}<span class="sample">#{{ item.pk }} · {{ item.get_status_display }}</span>{% endif %}
+        {% if item.published_date %}<time datetime="{{ item.published_date|date:'Y-m-d' }}">{{ item.published_date|date:"j M Y" }}</time>{% endif %}
+      </div>
+      {% include 'announcements/board/bookmark_button.html' %}
+    </div>
+    <h1>{{ item.title }}</h1>
+    <p>{{ item.source|default:"Campus notice" }}</p>
+  </header>
+  <div class="detail-content">
+    <div class="body-text">
+      <div class="original">{{ item.description }}</div>
+      {% if source_url %}<a href="{{ source_url }}" class="source-link" target="_blank" rel="noopener noreferrer">Open original source ↗</a>{% endif %}
+    </div>
+    <aside class="facts" aria-label="Key details">
+      <h2>At a glance</h2>
+      {% if item.application_deadline %}
+        {% include 'announcements/board/deadline.html' %}
+      {% else %}
+        <p class="no-deadline">No deadline listed</p>
+      {% endif %}
+      <dl>
+        {% if item.company %}<dt>Company</dt><dd>{{ item.company }}</dd>{% endif %}
+        {% if item.job_role %}<dt>Role</dt><dd>{{ item.job_role }}</dd>{% endif %}
+        {% if item.eligible_branches %}<dt>Eligible branches</dt><dd>{{ item.eligible_branches|join:", " }}</dd>{% endif %}
+        {% if item.graduation_batch %}<dt>Graduation batch</dt><dd>{{ item.graduation_batch }}</dd>{% endif %}
+        {% if item.minimum_cgpa != None %}<dt>Minimum CGPA</dt><dd>{{ item.minimum_cgpa|floatformat:2 }}</dd>{% endif %}
+        {% if item.stipend %}<dt>Stipend</dt><dd>{{ item.stipend }}</dd>{% endif %}
+        {% if item.location %}<dt>Location</dt><dd>{{ item.location }}</dd>{% endif %}
+        {% if item.duration %}<dt>Duration</dt><dd>{{ item.duration }}</dd>{% endif %}
+      </dl>
+      {% if item.graduation_batch or item.eligible_branches or item.minimum_cgpa != None %}<p class="guidance">Check the original notice for the full eligibility criteria.</p>{% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}

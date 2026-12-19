@@ -1,0 +1,20 @@
+<div data-cm-results>
+  {% if cards %}
+    <ul>
+      {% for card in cards %}
+        <li>
+          <a href="{{ card.detail_url }}">{{ card.item.title }}</a>
+          <span>Match {{ card.score|floatformat:1 }}/100 · {% if card.verify %}Verify criteria{% elif card.item.application_deadline %}Due {{ card.item.application_deadline|date:"j M Y" }}{% else %}Check deadline{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elif outcome == "profile" %}
+    <p><a href="{% url 'accounts:profile' %}">Add skills, interests or preferred categories</a> to get personalized suggestions.</p>
+  {% elif outcome == "empty" %}
+    <p>No current opportunities to recommend. New postings will appear here once published.</p>
+  {% elif outcome == "unavailable" %}
+    <p>Recommendations are temporarily unavailable. <a href="{{ board_url }}">Browse announcements</a></p>
+  {% else %}
+    <p>No matches right now. <a href="{% url 'accounts:profile' %}">Review your profile</a></p>
+  {% endif %}
+</div>
