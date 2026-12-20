@@ -1,0 +1,84 @@
+/* CampusMind AI • Apply wonderland to the student page body or wrapper. */
+.wonderland {
+  --wl-cream: #fdf5e7;
+  --wl-paper: #fffdf7;
+  --wl-lavender: #ead5f5;
+  --wl-pink: #f7d4df;
+  --wl-green: #dfedcb;
+  --wl-gold: #fbe6ab;
+  --wl-blue: #d8eaf9;
+  --wl-purple: #642b76;
+  --wl-plum: #45203d;
+  --wl-muted: #694861;
+  --wl-line: #decbd8;
+  --wl-shadow: 0 3px 9px #65215210;
+  --wl-radius: 1rem;
+  --wl-font: "Segoe UI", system-ui, sans-serif;
+  --wl-heading: "Segoe UI Variable Display", "Trebuchet MS", var(--wl-font);
+  color: var(--wl-plum);
+  background: linear-gradient(130deg, var(--wl-paper), var(--wl-cream) 55%, #fcebef);
+  font: 400 1rem/1.5 var(--wl-font);
+  overflow-wrap: anywhere;
+}
+body.wonderland { margin: 0; min-height: 100vh; }
+.wonderland, .wonderland *, .wonderland *::before, .wonderland *::after { box-sizing: border-box; }
+.wonderland :where(h1,h2,h3,h4) {
+  font-family: var(--wl-heading);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  margin: 0 0 .45em;
+  color: var(--wl-plum);
+}
+.wonderland h1 { font-size: clamp(1.55rem, 2.5vw, 2.2rem); }
+.wonderland h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.wonderland h3 { font-size: 1.08rem; }
+.wonderland :where(button,input,select,textarea) { font: inherit; }
+.wonderland :where(a) { color: var(--wl-purple); text-underline-offset: .18em; }
+.wonderland :focus-visible { outline: 3px solid #59278b; outline-offset: 4px; }
+.wonderland .wl-muted { color: var(--wl-muted); }
+.wonderland .wl-icon { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: none; }
+.wonderland .wl-card {
+  padding: clamp(.8rem, 1.6vw, 1.35rem);
+  border: 1px solid var(--wl-line);
+  border-radius: var(--wl-radius);
+  background: var(--wl-paper);
+  box-shadow: var(--wl-shadow);
+  min-width: 0;
+}
+.wonderland .wl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .55rem 1.15rem;
+  min-height: 44px;
+  border: 1px solid var(--wl-purple);
+  border-radius: 2rem;
+  background: linear-gradient(#8e46a5, var(--wl-purple));
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wonderland .wl-button:hover { background: var(--wl-purple); }
+.wonderland .wl-button .wl-icon { width: 1.6rem; height: 1.6rem; }
+.wonderland .wl-banner {
+  background: linear-gradient(90deg,#fff5dfed 0%,#fff5dfde 29%,transparent 47%),
+    url("../images/backgrounds/welcome-banner.webp") center / 100% 100% no-repeat, var(--wl-cream);
+  padding: clamp(1.2rem, 3vw, 3rem);
+  min-height: 0;
+  aspect-ratio: 3.35;
+  display: grid;
+  align-content: center;
+}
+.wonderland .wl-banner-copy { max-width: 42%; }
+.wonderland .wl-banner p { margin: 0 0 1rem; }
+@media (max-width: 900px) {
+  .wonderland .wl-banner {
+    aspect-ratio: auto;
+    background: url("../images/backgrounds/welcome-banner.webp") bottom center / 100% auto no-repeat, #fff2d9;
+    padding-bottom: 34%;
+  }
+  .wonderland .wl-banner-copy { max-width: none; }
+}

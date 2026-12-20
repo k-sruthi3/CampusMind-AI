@@ -1,0 +1,16 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'wonderland/css/dashboard-welcome.css' %}">
+<header class="cm-welcome">
+  <div class="cm-copy">
+    <div class="cm-date">
+      <img src="{% static 'wonderland/images/storybook/butterfly.webp' %}" alt="" width="28" height="28">
+      <time datetime="{% now 'Y-m-d' %}">{% now "l, j F Y" %}</time>
+    </div>
+    <h1>Welcome back, <bdi>{{ user.first_name|default:user.get_username }}</bdi>!</h1>
+    <p>One small step is enough for today.</p>
+    <a class="wl-button" href="{% url 'student_announcements:chat' %}">
+      <img class="wl-icon" src="{% static 'wonderland/images/storybook/wizard-rabbit.webp' %}" alt="">
+      Ask CampusMind
+    </a>
+  </div>
+</header>

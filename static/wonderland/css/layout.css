@@ -1,0 +1,73 @@
+body.wl-shell {display:grid;grid-template-columns:clamp(14rem,20vw,17rem) minmax(0,1fr);align-items:start;margin:0}
+.wl-shell > main {min-width:0;width:100%;justify-self:center}
+.wl-shell > main.wl-account {width:calc(100% - 2rem);max-width:64rem;margin:1.5rem auto;padding:clamp(1rem,3vw,2rem);background:var(--wl-paper);border:1px solid var(--wl-line);border-radius:var(--wl-radius);box-shadow:var(--wl-shadow)}
+.wl-shell .wl-skip {position:fixed;top:-12rem;left:1rem;background:white;padding:.7rem;z-index:100}
+.wl-shell .wl-skip:focus {top:1rem}
+.wl-shell .wl-side {position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;padding:1rem .85rem;display:flex;flex-direction:column;background:radial-gradient(ellipse at top,#fff9f7 1%,transparent 45%),linear-gradient(155deg,#e6cff7,#fce4f0 65%,#e9d1f6);border-right:1px solid #dcc4df;color:var(--wl-plum);box-shadow:2px 0 12px #51213f0d}
+.wl-side [hidden] {display:none!important}
+.wl-side .wl-brand {display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;font:800 1.42rem/1.15 var(--wl-heading);letter-spacing:-.04em;margin-bottom:1.25rem}
+.wl-brand img {width:6.3rem;height:5rem;object-fit:contain}
+.wl-side #wl-panel {flex:1;flex-direction:column}
+.wl-side #wl-panel:not([hidden]) {display:flex}
+.wl-side .wl-links {display:grid;gap:.28rem;padding:0;background:none;color:inherit}
+.wl-side .wl-links a,.wl-side .wl-out button,#wl-toggle {display:flex;align-items:center;gap:.5rem;margin:0;padding:.28rem .45rem;min-height:44px;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--wl-plum);font:650 .96rem/1.25 var(--wl-font);text-decoration:none;cursor:pointer;transition:background-color .16s}
+.wl-side .wl-links a:hover,.wl-side .wl-out button:hover,#wl-toggle:not([hidden]) {background:#fffcf9b8}
+.wl-side .wl-links a[aria-current] {background:linear-gradient(110deg,#cfaff1,#edcefa);border-color:#c298df;box-shadow:inset 0 1px 1px #ffffff91}
+.wl-side .wl-links img,.wl-side .wl-out img {width:2.35rem;height:2.35rem;object-fit:contain;flex:none}
+.wl-side .wl-badge {margin-left:auto;border-radius:2rem;background:#ffdda0;padding:.18rem .48rem;font-size:.8rem}
+.wl-side .wl-rabbit {width:100%;max-width:14rem;align-self:center;margin:auto 0 0}
+.wl-side .wl-out {margin:0;border-top:1px solid #d9bfdf;padding-top:.55rem}
+.wl-side .wl-out button {width:100%}
+.wl-side .wl-name {display:block;padding:0 .6rem;font-size:.86rem;color:var(--wl-muted)}
+@media(max-width:52rem){
+ body.wl-shell {display:block}
+ .wl-shell .wl-side {position:relative;height:auto;padding:.6rem .85rem;border:0;border-bottom:1px solid #dcc4df}
+ .wl-side .wl-top {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+ .wl-side .wl-brand {flex-direction:row;gap:.4rem;font-size:1.12rem;margin:0}
+ .wl-brand img {width:2.8rem;height:2.8rem;object-fit:contain}
+ .wl-side .wl-rabbit {display:none}
+ .wl-side .wl-links {margin:.65rem 0}
+}
+@media(prefers-reduced-motion:reduce){.wl-side * {transition:none!important}}
+
+/* CampusMind 14.9 — student pages */
+.wl-shell .wl-side .wl-top,.wl-shell .wl-side .wl-brand {min-width:0}
+.wl-shell .wl-side .wl-links {grid-template-columns:minmax(0,1fr)}
+.wl-shell .wl-side #wl-toggle {flex-shrink:0}
+.wl-shell :is(input,select,textarea) {scroll-margin-block:5rem}
+.wl-shell .lu-layout .lu-chips button,.wl-shell .main .bookmark-button {min-height:44px}
+.wl-shell .cm-profile summary {min-height:44px;line-height:1.5;padding-block:.625rem}
+@media (min-width:52.01rem) and (max-height:48rem) {
+ .wl-shell .wl-side .wl-brand {margin-bottom:.5rem}
+ .wl-shell .wl-side .wl-brand img {height:3.5rem}
+ .wl-shell .wl-side .wl-rabbit {max-width:clamp(5rem,calc(100dvh - 38rem),10rem)}
+ .wl-shell .wl-side .wl-links {gap:.12rem}
+}
+@media (max-width:52rem) {
+ .wl-shell .wl-side .wl-top {flex-wrap:wrap}
+ .wl-shell .wl-side .wl-brand {flex:1 1 9rem}
+ .wl-shell .wl-side #wl-panel:not([hidden]) {max-height:70vh;max-height:70dvh;overflow:auto;padding:.35rem .45rem}
+ .wl-shell .main .field :is(input,select),.wl-shell .lu-quick select {font-size:1rem}
+ .wl-shell .wl-panel .wl-panel-top a,.wl-shell .wl-tools a {display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:31rem) {
+ .wl-shell .wl-side .wl-brand {font-size:1rem}
+ .wl-shell .wl-side .wl-brand img {width:2.15rem;height:2.15rem}
+ .wl-shell .main .pagination {display:flex;flex-wrap:wrap;gap:.45rem;justify-content:space-between;align-items:center}
+ .wl-shell .main .pagination a {min-height:44px;display:inline-flex;align-items:center}
+ .wl-shell .wp-book footer {flex-wrap:wrap}
+ .wl-shell .wl-panel .wl-entry {row-gap:.45rem}
+ .wl-shell .main .garden-title>div {min-width:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .wl-side .wl-links a img,.wl-shell .wp-book footer button img,.wl-shell .lu-send svg {transition:transform .22s ease}
+ .wl-side .wl-links a:is(:hover,:focus-visible) img {transform:translateY(-2px) rotate(-5deg)}
+ .wl-shell .wp-book footer button:is(:hover,:focus-visible) img {transform:rotate(14deg)}
+ .wl-shell .lu-send:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+ .wl-shell .cm-date img {animation:wl-flutter 1.8s ease-in-out 1}
+ @keyframes wl-flutter {0%,100%{transform:none}45%{transform:translateY(-4px) rotate(8deg)}}
+}
+@media (prefers-reduced-motion:reduce) {
+ .wl-shell .cm-stats .cm-stat:is(:hover,:focus-visible) {transform:none;transition:none}
+ .wl-shell .wl-side .wl-links a,.wl-shell .main .notice {transition:none}
+}

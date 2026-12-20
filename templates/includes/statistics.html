@@ -1,0 +1,24 @@
+{% load static wonderland_stats %}
+{% wonderland_stats as totals %}
+{% if totals %}
+<link rel="stylesheet" href="{% static 'wonderland/css/statistics.css' %}">
+<section class="cm-stats" aria-label="Your dashboard totals">
+  <a class="cm-stat cm-sky" href="{% url 'student_announcements:list' %}">
+    <img src="{% static 'wonderland/images/storybook/megaphone.webp' %}" alt="">
+    <span><strong>{{ totals.total }}</strong>Announcements</span>
+  </a>
+  <a class="cm-stat cm-lilac" href="{% url 'student_announcements:recommendations' %}">
+    <img src="{% static 'wonderland/images/storybook/crystal-ball.webp' %}" alt="">
+    <span><strong class="cm-status" id="cm-match-total" aria-live="polite">View</strong>Recommended</span>
+  </a>
+  <a class="cm-stat cm-mint" href="{% url 'student_announcements:saved' %}">
+    <img src="{% static 'wonderland/images/storybook/ribbon-bookmark.webp' %}" alt="">
+    <span><strong>{{ totals.saved }}</strong>Saved</span>
+  </a>
+  <a class="cm-stat cm-honey" title="Today and the next six days" href="{% url 'student_announcements:list' %}?deadline=week&amp;sort=deadline">
+    <img src="{% static 'wonderland/images/storybook/floral-calendar.webp' %}" alt="">
+    <span><strong>{{ totals.week }}</strong>Due this week</span>
+  </a>
+</section>
+<script defer src="{% static 'wonderland/js/panels.js' %}"></script>
+{% endif %}

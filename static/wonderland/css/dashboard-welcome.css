@@ -1,0 +1,48 @@
+/* Scoped to the dashboard, leaving the profile form at its existing width. */
+.wl-shell > main.wl-account:has(.cm-welcome) {
+  width: calc(100% - clamp(1.25rem, 3vw, 3rem));
+  max-width: 96rem;
+  margin: clamp(.7rem, 1.5vw, 1.5rem) auto;
+  padding: clamp(.75rem, 1.45vw, 1.4rem);
+}
+.wonderland .cm-welcome {
+  --paper: #fff0d6;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(16rem, 20vw, 22rem);
+  padding: clamp(1.2rem, 2vw, 2.2rem);
+  margin-bottom: 1.6rem;
+  border-radius: 1.35rem;
+  border: 1px solid #ebcba2;
+  box-shadow: 0 4px 12px #7e48331a;
+  background: var(--paper);
+}
+.cm-welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, var(--paper) 0%, #fff0d6ec 26%, transparent 46%),
+    url("../images/backgrounds/welcome-banner.webp") right center / 89% auto no-repeat;
+}
+.cm-welcome .cm-copy { width: 42%; min-width: 0; }
+.cm-welcome .cm-date { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: .96rem; }
+.wonderland .cm-welcome h1 { margin: .65rem 0 .35rem; font-size: clamp(1.65rem, 2.2vw, 2.55rem); line-height: 1.14; overflow-wrap: anywhere; }
+.cm-welcome p { margin: 0 0 1.15rem; font-size: 1.025rem; }
+.cm-welcome .wl-button { max-width: 100%; box-shadow: 0 3px 7px #55207026; }
+@media (max-width: 72rem) {
+  .cm-welcome::before { background-size: 100% 100%, auto 100%; background-position: center, 68% center; }
+  .cm-welcome .cm-copy { width: 49%; background: #fff3dcf2; border-radius: 1rem; padding: .85rem; }
+}
+@media (max-width: 62rem) {
+  .wonderland .cm-welcome { padding: 1.15rem 1rem 34%; min-height: 0; }
+  .cm-welcome::before { inset: auto 0 0; aspect-ratio: 1707 / 567;
+    background: linear-gradient(var(--paper), transparent 22%), url("../images/backgrounds/welcome-banner.webp") center / cover no-repeat; }
+  .cm-welcome .cm-copy { width: 100%; background: transparent; padding: 0 0 .45rem; }
+  .cm-welcome .wl-button { padding-inline: .85rem; }
+}

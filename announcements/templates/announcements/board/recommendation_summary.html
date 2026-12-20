@@ -1,20 +1,25 @@
-<div data-cm-results>
-  {% if cards %}
-    <ul>
-      {% for card in cards %}
-        <li>
-          <a href="{{ card.detail_url }}">{{ card.item.title }}</a>
-          <span>Match {{ card.score|floatformat:1 }}/100 · {% if card.verify %}Verify criteria{% elif card.item.application_deadline %}Due {{ card.item.application_deadline|date:"j M Y" }}{% else %}Check deadline{% endif %}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% elif outcome == "profile" %}
-    <p><a href="{% url 'accounts:profile' %}">Add skills, interests or preferred categories</a> to get personalized suggestions.</p>
-  {% elif outcome == "empty" %}
-    <p>No current opportunities to recommend. New postings will appear here once published.</p>
-  {% elif outcome == "unavailable" %}
-    <p>Recommendations are temporarily unavailable. <a href="{{ board_url }}">Browse announcements</a></p>
-  {% else %}
-    <p>No matches right now. <a href="{% url 'accounts:profile' %}">Review your profile</a></p>
-  {% endif %}
+{% load static %}
+<div data-cm-match-total="{{ wl_total }}">
+  {% for card in cards %}
+    <a class="wl-entry" href="{{ card.detail_url }}">
+      <img src="{% if forloop.first %}{% static 'wonderland/images/storybook/heart-key.webp' %}{% elif forloop.counter == 2 %}{% static 'wonderland/images/storybook/bookshelf.webp' %}{% else %}{% static 'wonderland/images/storybook/mirror.webp' %}{% endif %}" alt="">
+      <span>{{ card.item.title }}<small>{{ card.item.company|default:card.item.category }}{% if card.verify %} · Check eligibility{% endif %}</small></span>
+      {% if card.item.is_saved %}<em>Saved</em>{% endif %}
+    </a>
+  {% empty %}
+    <div class="wl-quiet">
+      <img src="{% static 'wonderland/images/storybook/explorer-fox.webp' %}" alt="">
+      <div>
+        {% if outcome == 'profile' %}
+          <b>Personalise your recommendations</b><p><a href="{% url 'accounts:profile' %}">Add skills, interests or preferred categories</a></p>
+        {% elif outcome == 'unavailable' %}
+          <b>Recommendations are temporarily unavailable.</b><p>You can still browse announcements.</p>
+        {% elif outcome == 'no_matches' %}
+          <b>No matches today.</b><p>Explore the full board or update your interests.</p>
+        {% else %}
+          <b>No current opportunities to recommend.</b><p>New opportunities will appear here as they open.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
 </div>

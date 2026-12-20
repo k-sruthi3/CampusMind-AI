@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusMind AI · Theme preview</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+main{max-width:1240px;margin:auto;padding:clamp(12px,3vw,40px)}
+header,article,summary{display:flex;align-items:center;gap:.6rem}
+header{margin-bottom:1rem;font-weight:800;font-size:1.2rem}
+header small{margin-left:auto;font-weight:500;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin:1rem 0}
+.stats article{background:linear-gradient(135deg,#ffffff70,transparent),var(--t)}
+.stats .wl-icon{width:clamp(42px,5vw,75px);height:auto}
+strong{display:block;font-size:1.8rem;line-height:1.1}
+summary{cursor:pointer;font-weight:700;color:var(--wl-purple)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:610px){article{flex-direction:column;text-align:center;font-size:.85rem}header small{max-width:6rem}}
+</style>
+<body class="wonderland"><main>
+<header><img class="wl-icon" src="images/icons/logo.webp" alt="">CampusMind AI <small class="wl-muted">Theme preview · Sample data</small></header>
+<section class="wl-card wl-banner"><div class="wl-banner-copy">
+<h1>Welcome back, Sruthi!</h1><p>One small step is enough for today.</p>
+<a class="wl-button" href="#assistant"><img class="wl-icon" src="images/icons/assistant.webp" alt="">Ask CampusMind</a>
+</div></section>
+<section class="stats" aria-label="Sample dashboard counts">
+<article class='wl-card' style='--t:var(--wl-blue)'><img class='wl-icon' src='images/icons/announcements.webp' alt=''><div><strong>24</strong>Announcements</div></article>
+<article class='wl-card' style='--t:var(--wl-lavender)'><img class='wl-icon' src='images/icons/compass.webp' alt=''><div><strong>6</strong>Recommended</div></article>
+<article class='wl-card' style='--t:var(--wl-green)'><img class='wl-icon' src='images/icons/treasure.webp' alt=''><div><strong>5</strong>Saved</div></article>
+<article class='wl-card' style='--t:var(--wl-gold)'><img class='wl-icon' src='images/icons/calendar.webp' alt=''><div><strong>3</strong>Due this week</div></article>
+</section><details class="wl-card" id="assistant"><summary><img class="wl-icon" src="images/icons/assistant.webp" alt="">CampusMind AI · Sample conversation</summary>
+<p><b>You</b> &nbsp; Which internship closes tomorrow?</p>
+<p><b>CampusMind</b> &nbsp; The Python Internship closes tomorrow. You can check the eligibility details in Announcements.</p></details>
+</main><script>document.querySelector('a').onclick=()=>document.querySelector('details').open=true</script></body></html>

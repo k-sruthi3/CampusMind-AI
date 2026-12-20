@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -65,10 +66,18 @@
             color: #b91c1c;
         }
     </style>
+{% if user.is_authenticated %}
+  <link rel="stylesheet" href="{% static 'wonderland/css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'wonderland/css/layout.css' %}">
+  <script defer src="{% static 'wonderland/js/wonderland.js' %}"></script>
+{% endif %}
 </head>
 
-<body>
+<body{% if user.is_authenticated %} class="wonderland wl-shell"{% endif %}>
 
+{% if user.is_authenticated %}
+  {% include "includes/sidebar.html" %}
+{% else %}
 <nav>
 
     <strong>CampusMind AI</strong>
@@ -106,8 +115,9 @@
     {% endif %}
 
 </nav>
+{% endif %}
 
-<main>
+<main id="main"{% if user.is_authenticated %} class="wl-account"{% endif %}>
 
     {% for message in messages %}
 

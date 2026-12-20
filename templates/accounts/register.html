@@ -1,31 +1,9 @@
-{% extends "base.html" %}
-
-{% block title %}
-Register | CampusMind AI
+{% extends 'accounts/entrance.html' %}
+{% block title %}Register{% endblock %}
+{% block scene %}twilight{% endblock %}
+{% block intro %}
+  <h1 id="heading">Create Student Account</h1>
+  <p class="sub">After registration, you can choose the opportunities you’d like to hear about.</p>
 {% endblock %}
-
-{% block content %}
-
-<h2>Create Student Account</h2>
-
-<form method="post">
-
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">
-        Register
-    </button>
-
-</form>
-
-<p>
-    Already have an account?
-
-    <a href="{% url 'accounts:login' %}">
-        Login
-    </a>
-</p>
-
-{% endblock %}
+{% block action %}Register{% endblock %}
+{% block switch %}Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>{% endblock %}

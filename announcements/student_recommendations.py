@@ -202,6 +202,7 @@ def for_you(request, preview=False):
 @login_required
 @require_safe
 def summary(request):
+    from .templatetags.wonderland_stats import summary_data
     # The dashboard endpoint always uses the signed-in student's real profile.
     return render(request, "announcements/board/recommendation_summary.html",
-                  _recommendations(request, limit=3))
+                  summary_data(_recommendations(request, preview=False)))

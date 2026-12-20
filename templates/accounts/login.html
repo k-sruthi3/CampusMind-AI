@@ -1,37 +1,9 @@
-{% extends "base.html" %}
-
-{% block title %}
-Login | CampusMind AI
+{% extends 'accounts/entrance.html' %}
+{% block title %}Login{% endblock %}
+{% block intro %}
+  <h1 id="heading">Welcome back!</h1>
+  <p class="sub">Log in to check campus news and your saved opportunities.</p>
 {% endblock %}
-
-{% block content %}
-
-<h2>Student Login</h2>
-
-<form method="post">
-
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    {% if next %}
-        <input type="hidden"
-               name="next"
-               value="{{ next }}">
-    {% endif %}
-
-    <button type="submit">
-        Login
-    </button>
-
-</form>
-
-<p>
-    Don't have an account?
-
-    <a href="{% url 'accounts:register' %}">
-        Register here
-    </a>
-</p>
-
-{% endblock %}
+{% block redirect %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}{% endblock %}
+{% block action %}Login{% endblock %}
+{% block switch %}New to CampusMind? <a href="{% url 'accounts:register' %}">Create an account</a>{% endblock %}

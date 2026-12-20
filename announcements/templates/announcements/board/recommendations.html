@@ -1,9 +1,11 @@
 {% extends 'announcements/board/base.html' %}
 {% block title %}Recommendations{% endblock %}
+{% load static %}
 {% block content %}
-<div class="rec-header">
+<link rel="stylesheet" href="{% static 'wonderland/css/notice-garden.css' %}">
+<div class="rec-header garden-title garden-recs"><div>
   <h1>{% if preview %}Sample recommendations{% else %}Recommended for you{% endif %}</h1>
-  <p>Explore placements, internships, hackathons, scholarships and workshops.</p>
+  <p>Explore placements, internships, hackathons, scholarships and workshops.</p></div>
 </div>
 <div class="rec-layout">
   <aside class="rec-aside" aria-label="Recommendation profile">
@@ -84,7 +86,7 @@
       </ol>
     {% else %}
       <div class="empty rec-empty">
-        <span class="empty-icon" aria-hidden="true"></span>
+        <img class="garden-art" alt="" src="{% static 'wonderland/images/notice-garden/fawn.webp' %}">
         {% if outcome == "profile" %}
           <h2>Complete your profile</h2>
           <p>Add skills, interests or preferred categories so we can suggest relevant opportunities.</p>

@@ -1,12 +1,14 @@
 {% extends 'announcements/board/base.html' %}
 {% block title %}{% if saved %}Saved announcements{% else %}Announcements{% endif %}{% endblock %}
+{% load static %}
 {% block content %}
-<div class="title-row">
+<link rel="stylesheet" href="{% static 'wonderland/css/notice-garden.css' %}">
+<div class="title-row garden-title {% if saved %}garden-saved{% endif %}">
   {% if saved %}
-    <h1>Saved announcements</h1>
+    <div><h1>Saved announcements</h1><p>Revisit the notices you bookmarked.</p></div>
     <a class="outline" href="{{ board_url }}">Browse announcements</a>
   {% else %}
-    <h1>Announcements</h1>
+    <div><h1>Announcements</h1><p>Find campus news, events and opportunities.</p></div>
     {% if can_preview and not preview %}<a class="outline" href="{% url 'student_announcements:preview' %}">Preview synthetic notices</a>{% endif %}
   {% endif %}
 </div>
@@ -41,16 +43,18 @@
     <nav class="category-list" aria-label="Filter by category">
       {% for category in categories %}
         <a href="{{ category.url }}"{% if category.active %} aria-current="true"{% endif %}>
-          <span>{{ category.label }}</span><span class="count">{{ category.count }}</span>
+          <span>{{ category.label }}</span>{% if category.count %}<span class="count">{{ category.count }}</span>{% endif %}
         </a>
       {% endfor %}
     </nav>
   </aside>
   <section aria-label="Announcement results" class="results">
+    {% if links or filtered %}
     <div class="result-head">
       <h2>{{ page.paginator.count }} announcement{{ page.paginator.count|pluralize }}</h2>
       {% if filtered %}<a href="{{ list_url }}">Clear filters</a>{% endif %}
     </div>
+    {% endif %}
     {% if links %}
       <ol class="feed">
         {% for item, detail_url in links %}
@@ -83,7 +87,7 @@
       {% endif %}
     {% else %}
       <div class="empty">
-        <span class="empty-icon" aria-hidden="true"></span>
+        <img class="garden-art" alt="" src="{% if filtered %}{% static 'wonderland/images/notice-garden/map.webp' %}{% elif saved %}{% static 'wonderland/images/notice-garden/squirrel.webp' %}{% else %}{% static 'wonderland/images/notice-garden/postman.webp' %}{% endif %}">
         {% if filtered %}
           <h3>No matching announcements</h3><p>Try a different keyword or clear your filters.</p>
         {% elif saved %}

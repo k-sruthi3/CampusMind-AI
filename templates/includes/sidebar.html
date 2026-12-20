@@ -1,0 +1,54 @@
+{% load static %}
+{% if preview %}
+{% url 'student_announcements:preview' as live_board %}
+{% url 'student_announcements:preview_recommendations' as live_recs %}
+{% url 'student_announcements:preview_saved' as live_saved %}
+{% else %}
+{% url 'student_announcements:list' as live_board %}
+{% url 'student_announcements:recommendations' as live_recs %}
+{% url 'student_announcements:saved' as live_saved %}
+{% endif %}
+{% with page=request.resolver_match.url_name %}
+<a class="wl-skip" href="#main">Skip to content</a>
+<aside class="wl-side">
+  <div class="wl-top">
+    <a class="wl-brand" href="{% url 'accounts:dashboard' %}">
+      <img src="{% static 'wonderland/images/icons/logo.webp' %}" alt="">CampusMind AI
+    </a>
+    <button id="wl-toggle" type="button" aria-expanded="true" aria-controls="wl-panel" hidden>Menu</button>
+  </div>
+  <div id="wl-panel">
+    <nav aria-label="Main navigation" class="wl-links">
+      <a href="{% url 'accounts:dashboard' %}"{% if page == 'dashboard' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/dashboard.webp' %}" alt="">Dashboard
+      </a>
+      <a href="{{ board_url|default:live_board }}"{% if page == 'list' or page == 'detail' or page == 'preview' or page == 'preview_detail' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/announcements.webp' %}" alt="">Announcements
+      </a>
+      <a href="{{ recommendations_url|default:live_recs }}{% if recommended %}{{ bookmark_query }}{% endif %}"{% if page == 'recommendations' or page == 'preview_recommendations' or page == 'recommendation_summary' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/compass.webp' %}" alt="">Recommendations
+      </a>
+      {% if saved_url or live_saved %}
+      <a href="{{ saved_url|default:live_saved }}"{% if page == 'saved' or page == 'preview_saved' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/treasure.webp' %}" alt="">Saved
+      </a>
+      {% endif %}
+      <a href="{% if preview %}{% url 'student_announcements:chat_demo' %}{% else %}{% url 'student_announcements:chat' %}{% endif %}"{% if page == 'chat' or page == 'chat_demo' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/assistant.webp' %}" alt="">AI Assistant
+      </a>
+      <a href="{% if preview %}{% url 'student_announcements:notifications_demo' %}{% else %}{% url 'student_announcements:notifications' %}{% endif %}"{% if page == 'notifications' or page == 'notifications_demo' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/bell.webp' %}" alt="">Notifications{% firstof unread_count unread_notification_count unread_notifications_count as count %}{% if count and count != '0' %}<span class="wl-badge" aria-label="{{ count }} unread">{{ count }}</span>{% endif %}
+      </a>
+      <a href="{% url 'accounts:profile' %}"{% if page == 'profile' %} aria-current="page"{% endif %}>
+        <img src="{% static 'wonderland/images/icons/profile.webp' %}" alt="">My Profile
+      </a>
+    </nav>
+    <img class="wl-rabbit" src="{% static 'wonderland/images/decorations/sleeping-rabbit.webp' %}" alt="">
+    <form class="wl-out" method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <span class="wl-name">{{ user.get_username }}</span>
+      <button type="submit"><img src="{% static 'wonderland/images/icons/logout.webp' %}" alt="">Log out</button>
+    </form>
+  </div>
+</aside>
+{% endwith %}

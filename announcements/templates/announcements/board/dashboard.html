@@ -1,39 +1,53 @@
-{% if show_board %}
 {% load static %}
-<link rel="stylesheet" href="{% static 'announcements/board/widget.css' %}">
-<section class="cm-board-widget" aria-labelledby="cm-board-heading">
-  <div class="cm-widget-title">
-    <h2 id="cm-board-heading">Latest announcements</h2>
-    <a href="{% url 'student_announcements:list' %}">View all announcements →</a>
-  </div>
-  <p><a href="{% url 'student_announcements:chat' %}">Ask CampusMind →</a></p>
-  <p><a href="{% url 'student_announcements:notifications' %}">Notifications · {{ unread_notifications }} unread →</a></p>
-  {% if latest_notices %}
-  <ul>
-    {% for item in latest_notices %}
-      <li>
-        <a href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }}</a>
-        <time datetime="{{ item.published_date|date:'Y-m-d' }}">{{ item.published_date|date:'j M Y' }}</time>
-      </li>
+{% if show_board %}
+<link rel="stylesheet" href="{% static 'wonderland/css/panels.css' %}">
+<div class="wl-panels">
+  <section class="wl-panel wl-picks" aria-labelledby="wl-picks-heading">
+    <div class="wl-panel-top">
+      <h2 id="wl-picks-heading"><img src="{% static 'wonderland/images/storybook/fairy.webp' %}" alt="">Recommended for you</h2>
+      <a href="{% url 'student_announcements:recommendations' %}">View all<span class="wl-visually-hidden"> recommendations</span></a>
+    </div>
+    <div id="wl-matches" aria-live="polite" data-endpoint="{% url 'student_announcements:recommendation_summary' %}">
+      <p class="wl-quiet">Open Recommendations to see your matches.</p>
+    </div>
+  </section>
+  <section class="wl-panel wl-dates" aria-labelledby="wl-dates-heading">
+    <div class="wl-panel-top">
+      <h2 id="wl-dates-heading"><img src="{% static 'wonderland/images/storybook/hourglass.webp' %}" alt="">Upcoming deadlines</h2>
+      <a href="{% url 'student_announcements:list' %}?deadline=week&amp;sort=deadline">View all<span class="wl-visually-hidden"> deadlines this week</span></a>
+    </div>
+    {% for item in wl_deadlines %}
+      <a class="wl-entry" href="{% url 'student_announcements:detail' item.pk %}?deadline=week&amp;sort=deadline">
+        <time datetime="{{ item.application_deadline|date:'Y-m-d' }}" class="wl-date">{{ item.application_deadline|date:"M" }}<b>{{ item.application_deadline|date:"j" }}</b></time>
+        <span>{{ item.title }}<small>{{ item.category|default:"Announcement" }}</small></span>
+        <em>{% if item.application_deadline == wl_today %}Today{% elif item.application_deadline == wl_tomorrow %}Tomorrow{% else %}{{ item.application_deadline|date:"l" }}{% endif %}</em>
+      </a>
+    {% empty %}
+      <div class="wl-quiet"><img src="{% static 'wonderland/images/storybook/moon-kitten.webp' %}" alt=""><div><b>No deadlines in the next 7 days</b><p>Enjoy the breathing room.</p></div></div>
     {% endfor %}
-  </ul>
-  {% else %}
-    <p>No published announcements yet.</p>
-  {% endif %}
-  <p><a href="{% url 'student_announcements:saved' %}">Saved announcements →</a></p>
-  {% if can_preview %}<a class="cm-preview-link" href="{% url 'student_announcements:preview' %}">Staff preview of synthetic notices</a>{% endif %}
-</section>
-<section class="cm-board-widget" aria-labelledby="cm-rec-heading">
-  <div class="cm-widget-title">
-    <h2 id="cm-rec-heading">Recommended for you</h2>
-    <a href="{% url 'student_announcements:recommendations' %}">View recommendations →</a>
-  </div>
-  <div data-cm-recommendations="{% url 'student_announcements:recommendation_summary' %}" aria-live="polite">
-    <p>Open your recommendations to explore opportunities that fit your profile.</p>
-  </div>
-  {% if can_preview %}
-    <a class="cm-preview-link" href="{% url 'student_announcements:preview_recommendations' %}">Preview recommendations with a sample profile →</a>
-  {% endif %}
-</section>
-<script defer src="{% static 'announcements/board/recommendation_summary.js' %}"></script>
+  </section>
+  <section class="wl-panel wl-news" aria-labelledby="wl-news-heading">
+    <div class="wl-panel-top">
+      <h2 id="wl-news-heading"><img src="{% static 'wonderland/images/storybook/messenger-owl.webp' %}" alt="">Latest announcements</h2>
+      <a href="{% url 'student_announcements:list' %}">View all announcements</a>
+    </div>
+    {% for item in latest_notices %}
+      <a class="wl-entry" href="{% url 'student_announcements:detail' item.pk %}">
+        <img src="{% if forloop.first %}{% static 'wonderland/images/storybook/blossom.webp' %}{% elif forloop.counter == 2 %}{% static 'wonderland/images/storybook/strawberries.webp' %}{% else %}{% static 'wonderland/images/storybook/mushroom-cottage.webp' %}{% endif %}" alt="">
+        <span>{{ item.title }}<small>{{ item.category|default:"Announcement" }}</small></span>
+        <time datetime="{{ item.published_date|date:'Y-m-d' }}">{{ item.published_date|date:"j M Y" }}</time>
+      </a>
+    {% empty %}
+      <div class="wl-quiet"><img src="{% static 'wonderland/images/storybook/mailbox-owl.webp' %}" alt=""><div><b>No published announcements yet.</b><p>New campus notices will appear here.</p></div></div>
+    {% endfor %}
+    <div class="wl-tools">
+      <a href="{% url 'student_announcements:notifications' %}"><img src="{% static 'wonderland/images/storybook/lantern.webp' %}" alt="">Notifications · {{ unread_notifications }} unread</a>
+      <a href="{% url 'student_announcements:saved' %}">Saved announcements</a>
+      {% if can_preview %}
+        <a href="{% url 'student_announcements:preview' %}">Staff preview of synthetic notices</a>
+        <a href="{% url 'student_announcements:preview_recommendations' %}">Preview recommendations with a sample profile</a>
+      {% endif %}
+    </div>
+  </section>
+</div>
 {% endif %}

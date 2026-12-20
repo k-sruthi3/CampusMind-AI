@@ -1,6 +1,8 @@
 {% extends 'announcements/board/base.html' %}
 {% block title %}{{ item.title }}{% endblock %}
+{% load static %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'wonderland/css/notice-garden.css' %}">
 <a class="back" href="{{ back_url }}">← Back to {% if recommended %}recommendations{% elif saved %}saved announcements{% else %}announcements{% endif %}</a>
 <article class="detail">
   <header class="detail-heading">

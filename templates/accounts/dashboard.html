@@ -6,17 +6,18 @@ Dashboard | CampusMind AI
 
 {% block content %}
 
-<h2>
-    Welcome, {{ user.first_name|default:user.username }}!
-</h2>
+{% include "includes/welcome.html" %}
 
-<p>
-    Your personalized academic information dashboard.
-</p>
+{% include "includes/statistics.html" %}
 
+{% load campusmind_board %}
+{% campusmind_board %}
+
+<details class="cm-profile"{% if not profile or not profile.branch or profile.cgpa == None or not profile.graduation_batch %} open{% endif %}>
+  <summary>Academic Profile</summary>
 {% if profile and profile.branch and profile.cgpa != None and profile.graduation_batch %}
 
-    <h3>Academic Profile</h3>
+
 
     <p>
         <strong>College:</strong>
@@ -64,6 +65,6 @@ Dashboard | CampusMind AI
 <a href="{% url 'accounts:profile' %}">
     Edit Profile
 </a>
-{% load campusmind_board %}
-{% campusmind_board %}
+</details>
+
 {% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student account{% endblock %} | CampusMind AI</title>
+  <link rel="stylesheet" href="{% static 'wonderland/entrance/entry.css' %}">
+  <script defer src="{% static 'wonderland/entrance/entry.js' %}"></script>
+</head>
+<body class="{% block scene %}morning{% endblock %}">
+<main>
+  <div class="picture" aria-hidden="true"></div>
+  <section aria-labelledby="heading">
+    <div class="brand"><img src="{% static 'wonderland/images/icons/logo.webp' %}" alt="">CampusMind AI</div>
+    {% block intro %}{% endblock %}
+    {% for message in messages %}<p class="message" role="status">{{ message }}</p>{% endfor %}
+    <form method="post">
+      {% csrf_token %}
+      {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+      {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="fields">
+      {% for field in form.visible_fields %}
+        <div class="field field-{{ field.name }}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(optional)</small>{% endif %}</label>
+          <div class="control">{{ field }}</div>
+          {{ field.errors }}
+          {% if field.help_text %}<div class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+      {% block redirect %}{% endblock %}
+      <button type="submit" class="submit">{% block action %}{% endblock %} <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="switch">{% block switch %}{% endblock %}</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,70 +1,93 @@
 {% extends "announcements/board/base.html" %}
 {% load static %}
-{% block title %}Ask CampusMind{% endblock %}
+{% block title %}Ask CampusMind · Lumi{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'assistant_ai/chat.css' %}">
-<section class="cm-chat" aria-labelledby="chat-heading">
+<script defer src="{% static 'assistant_ai/lumi.js' %}"></script>
+<section class="lumi" aria-labelledby="chat-heading">
   {% if demo %}
     <div class="preview">
       <p><strong>Staff demo</strong><span>One fictional notice. Questions and answers are not saved.</span></p>
       <a href="{% url 'student_announcements:chat' %}">Exit demo</a>
     </div>
   {% endif %}
-  <header class="cm-intro">
-    <h1 id="chat-heading">Ask CampusMind</h1>
-    <p>Include the full announcement title to ask about deadlines, eligibility or other details.</p>
-  </header>
-  <div class="cm-layout">
+  <header class="lu-hero">
+    <img alt="" src="{% static 'assistant_ai/lumi/pose-0.webp' %}">
     <div>
-      <form class="cm-compose" action="{{ request.path }}" method="post">
+      <span class="lu-kicker">Ask CampusMind</span>
+      <h1 id="chat-heading">Hello, <bdi>{{ user.first_name|default:user.get_username|default:"explorer" }}</bdi>! I’m Lumi.</h1>
+      <p>{% if demo %}Let’s explore the sample Python Internship together.{% else %}I can help you find deadlines, eligibility rules and other details in campus notices.{% endif %}</p>
+    </div>
+  </header>
+  <div class="lu-layout">
+    <div class="lu-conversation">
+      <form class="lu-compose" action="{{ request.path }}" method="post">
         {% csrf_token %}
         <label for="cm-question">Your question</label>
+        <p class="lu-tip" id="lu-tip">Include the full announcement title so I can find the right notice.</p>
+        {% if recent and not demo %}
+        <div class="lu-quick" hidden>
+          <label for="lu-title">Choose a recent notice</label>
+          <select id="lu-title">{% for item in recent %}<option value="{{ item.title }}">{{ item.title }}</option>{% endfor %}</select>
+          <div class="lu-chips">
+            <button type="button" data-start="What is the application deadline for ">Deadline</button>
+            <button type="button" data-start="Which branches are eligible for ">Eligible branches</button>
+            <button type="button" data-start="What is the minimum CGPA for ">Minimum CGPA</button>
+            <button type="button" data-start="What is the stipend and duration of ">Stipend and duration</button>
+          </div>
+        </div>
+        {% endif %}
         <textarea id="cm-question" name="question" maxlength="500" rows="3" required
-          aria-describedby="cm-limit{% if form.errors %} cm-error{% endif %}"
+          aria-describedby="lu-tip cm-limit{% if form.errors %} cm-error{% endif %}"
           placeholder="{% if demo %}What is the duration of the Python Internship?{% else %}What is the application deadline for …?{% endif %}">{% if form.errors %}{{ form.question.value|default:""|truncatechars:500 }}{% endif %}</textarea>
         {% if form.errors %}
           <div id="cm-error" role="alert">{{ form.question.errors }}{{ form.non_field_errors }}</div>
         {% endif %}
-        <div class="cm-actions"><span id="cm-limit">Up to 500 characters</span>
-          <button class="primary" type="submit">Ask <span aria-hidden="true">→</span></button>
+        <div class="lu-actions">
+          <span id="cm-limit">Up to 500 characters</span>
+          <button class="lu-send" type="submit">Ask Lumi
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 10 22 2l-7 20-4-9-9-3ZM11 13 22 2"/></svg>
+          </button>
         </div>
       </form>
       {% if demo %}
-        <form class="cm-examples" method="post" action="{{ request.path }}">
+        <form class="lu-chips lu-demo" method="post" action="{{ request.path }}">
           {% csrf_token %}
           <button name="question" value="What is the minimum CGPA for the Python internship?">Minimum CGPA</button>
           <button name="question" value="Which branches are eligible for the Python internship?">Eligible branches</button>
           <button name="question" value="What is the stipend and duration of the Python internship?">Stipend and duration</button>
         </form>
       {% endif %}
+      <div class="lu-wait" role="status" hidden>Checking the notice <span aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></span></div>
       {% if reply %}
-        <article class="cm-exchange" role="status">
-          <h2>{{ form.question.value }}</h2>
-          <p>{{ reply }}</p>
-          {% if demo %}<small>Synthetic example · Python Internship</small>{% endif %}
+        <article class="lu-pair" role="status">
+          <h2 class="lu-question">{{ form.question.value }}</h2>
+          <div class="lu-answer"><b>Lumi</b><p>{{ reply }}</p>
+          {% if demo %}<small>Synthetic example · Python Internship</small>{% endif %}</div>
         </article>
       {% endif %}
       {% if not demo %}
-        <h2 class="cm-history">Your recent answers</h2>
+        <h2 class="lu-history">Your recent answers</h2>
         {% for message, links in history %}
-          <article class="cm-exchange">
+          <article class="lu-pair">
             <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"j M Y, g:i a" }}</time>
-            <h3>{{ message.question }}</h3>
-            <p>{{ message.answer }}</p>
-            <div class="cm-sources">
-              {% for item in links %}
-                <a href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }} <span aria-hidden="true">↗</span></a>
-              {% endfor %}
+            <h3 class="lu-question">{{ message.question }}</h3>
+            <div class="lu-answer"><b>Lumi</b><p>{{ message.answer }}</p>
+              <div class="lu-sources">
+                {% for item in links %}
+                  <a href="{% url 'student_announcements:detail' item.pk %}"><small>Source</small>{{ item.title }} <span aria-hidden="true">↗</span></a>
+                {% endfor %}
+              </div>
             </div>
           </article>
         {% empty %}
-          <p class="cm-muted">Answers with a published source will appear here.</p>
+          <p class="lu-empty">Answers with a published source will appear here.</p>
         {% endfor %}
       {% endif %}
     </div>
-    <aside class="cm-aside">
+    <aside class="lu-aside">
       {% if demo %}
-        <small>Synthetic notice</small>
+        <span class="lu-kicker">Synthetic notice</span>
         <h2>Python Internship</h2>
         <p>CampusMind Demo Lab invites Python interns to Hyderabad for six months.</p>
         <dl>
@@ -75,12 +98,13 @@
       {% else %}
         <h2>Latest announcements</h2>
         {% for item in recent %}
-          <a class="cm-source" href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }} <span aria-hidden="true">↗</span></a>
+          <a class="lu-source" href="{% url 'student_announcements:detail' item.pk %}">{{ item.title }} <span aria-hidden="true">↗</span></a>
         {% empty %}
+          <img src="{% static 'assistant_ai/lumi/pose-1.webp' %}" alt="">
           <p>The board has no published notices yet.</p>
         {% endfor %}
-        <a class="cm-browse" href="{{ board_url }}">View the board →</a>
-        {% if can_demo %}<a class="cm-demo" href="{% url 'student_announcements:chat_demo' %}">Try the staff demo →</a>{% endif %}
+        <a class="lu-board" href="{{ board_url }}">View the board →</a>
+        {% if can_demo %}<a class="lu-staff" href="{% url 'student_announcements:chat_demo' %}">Try the staff demo →</a>{% endif %}
       {% endif %}
     </aside>
   </div>

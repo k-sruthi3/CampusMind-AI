@@ -224,7 +224,7 @@ class DocumentTests(TestCase):
         self.assertIn("Internship.pdf", response["Content-Disposition"])
         self.assertIn("no-store", response["Cache-Control"])
         self.assertEqual(b"".join(response.streaming_content), self.sample)
-        response.close()
+        self.assertTrue(response.closed)
         self.client.logout()
         self.assertEqual(self.client.get(obj.file.url).status_code, 404)
 

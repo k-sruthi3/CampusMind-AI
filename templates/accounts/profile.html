@@ -1,28 +1,59 @@
 {% extends "base.html" %}
-
-{% block title %}
-My Profile | CampusMind AI
-{% endblock %}
-
+{% load static %}
+{% block title %}My Profile | CampusMind AI{% endblock %}
 {% block content %}
-
-<h2>Student Profile</h2>
-
-<p>
-    Complete your academic details, skills and interests
-    to receive personalized opportunity recommendations.
-</p>
-
-<form method="post">
-
+<link rel="stylesheet" href="{% static 'wonderland/profile/profile.css' %}">
+<script defer src="{% static 'wonderland/profile/profile.js' %}"></script>
+<section class="wp-book" aria-labelledby="wp-title">
+  <header class="wp-cover">
+    <img src="{% static 'wonderland/profile/mirror.webp' %}" alt="">
+    <div>
+      <span class="wp-kicker">Student Profile</span>
+      <h1 id="wp-title">Hello, <bdi>{{ user.first_name|default:user.get_username|default:"explorer" }}</bdi>!</h1>
+      <p>Tell us what you study and what interests you. CampusMind uses these details to suggest opportunities.</p>
+    </div>
+  </header>
+  <form method="post">
     {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">
-        Save Profile
-    </button>
-
-</form>
-
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+    {% if form.errors %}<div role="alert" class="wp-alert">Please check the highlighted fields.{{ form.non_field_errors }}</div>{% endif %}
+    <section class="wp-section wp-academic" aria-labelledby="wp-study">
+      <h2 id="wp-study"><img src="{% static 'wonderland/profile/cap.webp' %}" alt="">Academic details</h2>
+      <div class="wp-grid">
+        <div><label for="{{ form.college.id_for_label }}">College <small>(optional)</small></label>{{ form.college }}{{ form.college.errors }}</div>
+        <div><label for="{{ form.branch.id_for_label }}">Branch</label>{{ form.branch }}{{ form.branch.errors }}</div>
+        <div><label for="{{ form.cgpa.id_for_label }}">CGPA <small>(0–10)</small></label>{{ form.cgpa }}{{ form.cgpa.errors }}</div>
+        <div><label for="{{ form.graduation_batch.id_for_label }}">Graduation year</label>{{ form.graduation_batch }}{{ form.graduation_batch.errors }}</div>
+      </div>
+    </section>
+    <div class="wp-grid">
+      <div class="wp-section wp-skills">
+        <label for="{{ form.skills.id_for_label }}"><img src="{% static 'wonderland/profile/potions.webp' %}" alt="">Skills <small>(optional)</small></label>
+        <p>Separate skills with commas.</p>
+        {{ form.skills }}{{ form.skills.errors }}
+        <div class="wp-tags" aria-hidden="true"></div>
+      </div>
+      <div class="wp-section wp-interests">
+        <label for="{{ form.interests.id_for_label }}"><img src="{% static 'wonderland/profile/butterfly.webp' %}" alt="">Interests <small>(optional)</small></label>
+        <p>Separate interests with commas.</p>
+        {{ form.interests }}{{ form.interests.errors }}
+        <div class="wp-tags" aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="wp-section wp-paths" aria-labelledby="wp-choose">
+      <h2 id="wp-choose"><img src="{% static 'wonderland/profile/map.webp' %}" alt="">Preferred categories</h2>
+      <p>Choose any categories you want to hear about. You can change these later.</p>
+      <div class="wp-options" role="group" aria-labelledby="wp-choose">
+        {% for option in form.preferred_categories %}
+        <label>{{ option.tag }} <span>{{ option.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      {{ form.preferred_categories.errors }}
+    </section>
+    <footer>
+      <a href="{% url 'accounts:dashboard' %}">Cancel</a>
+      <button type="submit"><img src="{% static 'wonderland/profile/key.webp' %}" alt="">Save Profile</button>
+    </footer>
+  </form>
+</section>
 {% endblock %}

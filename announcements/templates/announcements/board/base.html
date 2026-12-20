@@ -9,9 +9,17 @@
   <link rel="stylesheet" href="{% static 'announcements/board/board.css' %}">
   <link rel="stylesheet" href="{% static 'announcements/board/bookmarks.css' %}">
   <link rel="stylesheet" href="{% static 'announcements/board/recommendations.css' %}">
+{% if user.is_authenticated %}
+  <link rel="stylesheet" href="{% static 'wonderland/css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'wonderland/css/layout.css' %}">
+  <script defer src="{% static 'wonderland/js/wonderland.js' %}"></script>
+{% endif %}
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body{% if user.is_authenticated %} class="wonderland wl-shell"{% endif %}>
+  {% if user.is_authenticated %}
+  {% include "includes/sidebar.html" %}
+{% else %}
+<a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap mast-inner">
       <a class="logo" href="{% url 'accounts:dashboard' %}"><span class="mark" aria-hidden="true"></span>CampusMind<span class="logo-ai">AI</span></a>
@@ -29,6 +37,7 @@
       </div>
     </div>
   </header>
+{% endif %}
   <main id="main" class="wrap main">
     {% if preview %}
       <div class="preview">

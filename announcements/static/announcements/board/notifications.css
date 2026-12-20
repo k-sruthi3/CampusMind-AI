@@ -29,3 +29,69 @@
   .cm-copy { flex-basis:100%; }
   .cm-inbox .empty { padding:35px 16px; }
 }
+
+/* Firefly inbox • only this section inherits the colour overrides. */
+.wonderland .cm-inbox {
+  --primary:#70347e; --deep:#522064; --muted:#69536a; --text:#42233e;
+  --line:#e7d5df; --soft:#f2e4fb; --paper:#fffdfa;
+  max-width:76rem; margin:auto; padding-inline:clamp(.85rem,2.5vw,2.5rem);
+}
+.cm-inbox header {
+  display:grid;grid-template-columns:clamp(8rem,13vw,12rem) minmax(0,1fr);
+  column-gap:clamp(1rem,2vw,2rem);align-content:center;
+  background:radial-gradient(ellipse at 14% 60%,#fff2ba,transparent 38%),
+    linear-gradient(120deg,#ffefd7,#fff4ef 48%,#efe1fb);
+  border:1px solid #e8cfd6;border-radius:1.5rem;
+  padding:1rem clamp(1rem,2.2vw,2rem);margin:0 0 1.4rem;
+}
+.cm-inbox header::before {
+  content:"";grid-column:1;grid-row:1/4;align-self:center;
+  width:100%;aspect-ratio:1;background:url("firefly-0.webp") center / contain no-repeat;
+}
+.cm-inbox header>*{grid-column:2}
+.cm-inbox .cm-topline{align-self:end;justify-content:flex-start;gap:.8rem}
+.cm-inbox #inbox-title{margin:0;font-size:clamp(1.65rem,2.45vw,2.35rem)}
+.cm-inbox header p{align-self:center;max-width:39rem}
+.cm-inbox .cm-total{border:1px solid #d9bce6;background:#f5e6ff;color:var(--deep)}
+.cm-inbox .cm-demo-link{align-self:start;justify-self:start;font-size:.92rem}
+.cm-inbox .feed{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;overflow:visible;border:0;background:transparent;box-shadow:none}
+.cm-inbox .cm-alert,.cm-inbox .empty{
+  border:1px solid var(--line);background:var(--paper);
+  box-shadow:0 4px 13px #62315109;border-radius:1.2rem;
+}
+.cm-inbox .cm-alert{border-inline-start:5px solid #edbd61;gap:1rem}
+.cm-inbox .cm-alert:has(.cm-new){border-inline-start-color:#b598dd}
+.cm-inbox .cm-alert:has(.cm-today){border-inline-start-color:#df8094}
+.cm-inbox .cm-alert.cm-read{background:#f9f6fa;border-inline-start-color:#c7baca;box-shadow:none}
+.cm-inbox .cm-badge.cm-new{background:#eee1fd;color:#633376}
+.cm-inbox .cm-badge.cm-today{background:#fce0e5;color:#892547}
+.cm-inbox .cm-read .cm-badge{background:#eee9ef;color:#604f61}
+.cm-inbox .cm-seen{color:#426341;background:#e7f3e1;padding:.45rem .9rem;border-radius:2rem}
+.cm-inbox .cm-alert h2{font-size:1.16rem;line-height:1.35}
+.cm-inbox .outline,.cm-inbox .empty a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  color:white;background:linear-gradient(#894799,#682c7c);border:1px solid #70367d;
+  font-weight:650;border-radius:2rem;padding:.6rem 1.15rem;box-shadow:0 3px 6px #6b36531c;
+}
+.cm-inbox .outline:hover,.cm-inbox .empty a:hover{background:#572362;text-decoration:none}
+.cm-inbox .empty{
+  padding:clamp(1.4rem,3vw,2.7rem) 1rem;
+  background:radial-gradient(ellipse at 50% 35%,#fff0cc,transparent 53%),linear-gradient(170deg,#fffcf8 40%,#f7edf9);
+}
+.cm-inbox .empty-icon{
+  display:block;width:clamp(10rem,17vw,15rem);max-width:90%;height:auto;aspect-ratio:1;
+  background:url("firefly-1.webp") center / contain no-repeat;
+  box-shadow:none;margin:0 auto .6rem;border:0;
+}
+.cm-inbox .empty h2{margin:0;font-size:clamp(1.2rem,2vw,1.5rem)}
+.cm-inbox .empty p{max-width:30rem;margin:.6rem auto}
+.cm-inbox footer{padding:.5rem;gap:.85rem}
+.cm-inbox .preview button{font-weight:650}
+@media(max-width:40rem){
+ .cm-inbox header{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem 1rem 1.4rem}
+ .cm-inbox header::before{width:7rem}
+ .cm-inbox header .cm-topline,.cm-inbox header .cm-demo-link{align-self:center;justify-content:center}
+ .cm-inbox .cm-alert{padding:1rem}
+ .cm-inbox .cm-copy{flex-basis:100%}
+ .cm-inbox footer{justify-content:center}
+}

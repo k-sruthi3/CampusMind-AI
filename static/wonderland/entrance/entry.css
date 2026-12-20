@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(1rem,3vw,3rem);color:#45213e;background:radial-gradient(ellipse at top left,#ecdefc,transparent 60%),linear-gradient(140deg,#fff7e7 45%,#fbe1ec);font:1rem/1.48 "Segoe UI",system-ui,sans-serif}
+body.twilight{background:radial-gradient(ellipse at 0 10%,#ffead8,transparent 55%),linear-gradient(135deg,#fff2f6,#e4dbfa)}
+main{display:grid;width:min(100%,66rem);grid-template-columns:46% minmax(0,1fr);background:#fffdf8;box-shadow:0 15px 60px #5924531a,0 3px 9px #6c46620c;border:1px solid #e3ccd9;border-radius:1.8rem;overflow:hidden}
+.twilight main{width:min(100%,75rem);grid-template-columns:43% minmax(0,1fr)}
+.picture{background:#fbe6d4 url('scene-0.webp') center 58% /cover no-repeat;min-height:39rem}
+.twilight .picture{background-image:url('scene-1.webp')}
+section{align-self:center;padding:clamp(1.75rem,4vw,4rem);overflow-wrap:anywhere;min-width:0}
+.twilight section{padding:clamp(1.55rem,3vw,2.8rem)}
+.brand{display:flex;align-items:center;gap:.55rem;font-size:1.2rem;letter-spacing:-.04em;font-weight:800;color:#632b75;margin-bottom:1.85rem}
+.brand img{width:3.5rem;height:3.5rem;object-fit:contain}
+.twilight .brand{margin-bottom:.85rem}
+h1{margin:0;font:700 clamp(2.05rem,3.1vw,3rem)/1.1 Georgia,serif;letter-spacing:-.045em}
+.twilight h1{font-size:clamp(1.85rem,2.6vw,2.45rem)}
+.sub{margin:.75rem 0 1.65rem;color:#685263;max-width:31rem}
+.twilight .sub{margin:.6rem 0 1.15rem}
+.fields{display:grid;gap:1.05rem;grid-template-columns:minmax(0,1fr)}
+.twilight .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1rem}
+.twilight .field:not(.field-first_name):not(.field-last_name){grid-column:1/-1}
+label{display:block;font-size:.94rem;font-weight:650;margin-bottom:.35rem}
+small,.help{font-size:.84rem;color:#6a5266;font-weight:400}
+input,button{font:inherit;color:inherit}
+.control{position:relative}
+.control input{width:100%;background:#fffbfe;padding:.72rem .88rem;min-height:46px;border:1px solid #cbb6ce;border-radius:.8rem}
+.control .revealable{padding-right:4.65rem}
+.control [aria-invalid=true]{border-color:#ad2452}
+:focus-visible{outline:3px solid #8755af;outline-offset:3px}
+button{cursor:pointer;border:none;font-weight:650}
+.reveal{position:absolute;top:50%;transform:translateY(-50%);right:.3rem;background:transparent;color:#6e3184;font-size:.87rem;min-height:40px;padding:.4rem .7rem;border-radius:1rem}
+.reveal:hover{background:#efe4f8}
+.help{margin-top:.3rem}
+.help ul{margin:.35rem 0 0;padding-left:1.2rem}
+.help li::marker{color:#9857a1}
+.message,.errorlist{background:#eaf4dc;color:#31523c;padding:.7rem .9rem;border-radius:.65rem;font-size:.9rem}
+.errorlist{margin:.45rem 0;list-style:none;background:#ffe9ef;color:#8a1e43}
+.submit{display:flex;justify-content:center;align-items:center;gap:.65rem;background:linear-gradient(#8a46a5,#6b2c7f);color:white;border-radius:2rem;width:100%;margin-top:1.45rem;padding:.8rem;box-shadow:0 4px 9px #702c8024}
+.submit:hover{background:#5f246e}
+.switch{text-align:center;font-size:.95rem;margin:1.3rem 0 0;color:#6a5266}
+a{font-weight:700;color:#6b287f;text-underline-offset:.22em}
+@media(max-width:48rem){
+ body{padding:.7rem}
+ main,.twilight main{grid-template-columns:minmax(0,1fr);max-width:34rem;border-radius:1.3rem}
+ .picture{min-height:0;height:clamp(10rem,49vw,15rem);background-position:50% 74%}
+ .twilight .picture{background-position:center 58%}
+ section,.twilight section{padding:1.2rem clamp(1rem,5vw,2rem) 1.65rem}
+ .brand,.twilight .brand{margin-bottom:.8rem}.brand img{width:2.8rem;height:2.8rem}
+}
+@media(max-width:29rem){.twilight .fields{grid-template-columns:minmax(0,1fr)}}
+
+/* CampusMind 14.9 — entrance */
+body {grid-template-columns:minmax(0,1fr)}
+main,.field,.control,.fields {min-width:0}
+.control input {min-width:0;scroll-margin-block:5rem}
+.reveal {min-width:3.7rem;min-height:44px}
+.help {font-size:.9rem;line-height:1.5}
+.switch a {display:inline-block;padding-block:.45rem}
+@media (max-width:48rem) {
+ .morning .picture {background-position:center 77%}
+ .twilight .picture {background-position:center 54%}
+ .fields {gap:.9rem}
+}
+@media (max-height:32rem) and (max-width:48rem) {
+ .picture {height:6.5rem}
+ .brand {margin-bottom:.25rem}
+}
+@media (max-width:24rem) {
+ body {padding:.45rem}
+ section,.twilight section {padding:1rem}
+ .brand {font-size:1.07rem}
+ h1,.twilight h1 {font-size:1.72rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .picture {position:relative;isolation:isolate}
+ .picture::before,.picture::after {
+   content:"✦";position:absolute;color:#fff8d1;line-height:1;font-size:1.55rem;
+   text-shadow:0 1px 5px #bf7219,0 0 12px #fff5ba;opacity:0;
+   pointer-events:none;animation:cm-glint 2.4s ease-in-out 1 both;
+   left:24%;top:57%
+ }
+ .picture::after {left:73%;top:38%;animation-delay:.65s;font-size:1.1rem}
+ .submit span {transition:transform .2s ease}
+ .submit:is(:hover,:focus-visible) span {transform:translateX(.28rem)}
+ @keyframes cm-glint {
+   0%,100% {opacity:0;transform:translateY(5px) scale(.6)}
+   48% {opacity:1;transform:translateY(-5px) scale(1)}
+ }
+}
