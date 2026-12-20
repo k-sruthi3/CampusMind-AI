@@ -29,7 +29,7 @@ def extract_labelled_field(text, *labels):
     return unique_values[0] if len(unique_values) == 1 else None
 
 
-def extract_cgpa(text):
+def _labelled_cgpa(text):
 
     value = extract_labelled_field(
         text, "Minimum CGPA", "Min CGPA"
@@ -61,7 +61,7 @@ def extract_graduation_batch(text):
     return None
 
 
-def extract_deadline(text):
+def _labelled_deadline(text):
 
     value = extract_labelled_field(
         text,
@@ -89,6 +89,73 @@ def extract_deadline(text):
     )
 
     return parsed_date.date() if parsed_date else None
+
+
+# Conservative prose extraction. Keep labelled parsing for existing formats.
+def _single_prose_value(text, trigger, sentence, label, parse, labelled):
+    if not re.search(trigger, text, re.I):
+        return labelled(text)
+
+    values = set()
+    has_label = False
+    for line in text.splitlines():
+        line = " ".join(line.split())
+        if re.match(label, line, re.I):
+            has_label = True
+            if re.search(trigger, line, re.I):
+                return None
+        elif re.search(trigger, line, re.I):
+            match = re.fullmatch(sentence, line, re.I)
+            if not match:
+                return None
+            value = parse(match)
+            if value is None:
+                return None
+            values.add(value)
+    if has_label:
+        value = labelled(text)
+        if value is None:
+            return None
+        values.add(value)
+    return values.pop() if len(values) == 1 else None
+
+
+def _prose_date(match):
+    from datetime import date
+
+    months = ("january february march april may june july august september "
+              "october november december").split()
+    day, month, year = match.groups()
+    try:
+        return date(int(year), months.index(month.lower()) + 1, int(day))
+    except ValueError:
+        return None
+
+
+def extract_deadline(text):
+    return _single_prose_value(
+        text, r"\bapply\s+by\b",
+        r"(?:(?:please|(?:students|candidates|applicants) (?:must|should|can|may)) )?"
+        r"apply by ([0-9]{1,2}) ([a-z]+) ((?:19|20)[0-9]{2})[.!]?",
+        r"^(?:(?:application )?deadline|last date(?: to apply)?)\s*:",
+        _prose_date, _labelled_deadline,
+    )
+
+
+def _prose_cgpa(match):
+    value = Decimal(match.group(1))
+    return value if 0 <= value <= 10 else None
+
+
+def extract_cgpa(text):
+    return _single_prose_value(
+        text, r"\bcgpa\s+(?:of\s+)?at\s+least\b",
+        r"(?:(?:students|candidates|applicants) with (?:a )?)?"
+        r"cgpa (?:of )?at least ([0-9]{1,2}(?:\.[0-9]{1,2})?)"
+        r"(?: (?:can apply|may apply|are eligible|is required))?[.!]?",
+        r"^(?:minimum|min) cgpa\s*:",
+        _prose_cgpa, _labelled_cgpa,
+    )
 
 
 def extract_branches(text):
